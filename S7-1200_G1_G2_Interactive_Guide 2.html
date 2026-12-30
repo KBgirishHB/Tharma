@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S7-1200 G1 & G2 – Interactive Hardware Compatibility Guide</title>
+<style>
+:root{--ink:#00646E;--ink2:#0b3d44;--bg:#f7fafa;--card:#fff;--line:#9fb8bb;--txt:#1d2b2d;--mut:#5b6e70;--ok:#2e8b57;--bad:#c0392b;--warn:#c98a00;--g2:#3f8f3f;--g1:#00646E}
+@media (prefers-color-scheme:dark){:root{--ink:#5fd0d8;--ink2:#bfeff2;--bg:#0f1719;--card:#162224;--line:#3c5558;--txt:#e3eeef;--mut:#93a9ab;--ok:#5cd18f;--bad:#ff7b6b;--warn:#ffc94d;--g2:#8fd88f;--g1:#5fd0d8}}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--txt);font-size:14px}
+header{padding:22px 28px 10px;border-bottom:2px solid var(--ink)}
+h1{margin:0;font-size:22px;color:var(--ink)}header p{margin:6px 0 0;color:var(--mut)}
+nav{display:flex;flex-wrap:wrap;gap:6px;padding:12px 28px;position:sticky;top:0;background:var(--bg);z-index:5;border-bottom:1px solid var(--line)}
+nav button{border:1.5px solid var(--ink);background:transparent;color:var(--ink);padding:7px 14px;border-radius:18px;cursor:pointer;font-size:13px}
+nav button.on{background:var(--ink);color:var(--bg)}
+nav button:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+main{padding:18px 28px 40px;max-width:1400px;margin:auto}
+section{display:none}section.on{display:block}
+h2{color:var(--ink);font-size:18px;margin:6px 0 4px}.sub{color:var(--mut);margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.grid{display:grid;gap:14px}.g2c{grid-template-columns:320px 1fr}.g3{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+@media(max-width:900px){.g2c{grid-template-columns:1fr}}
+label{font-weight:bold;font-size:12px;color:var(--mut);display:block;margin:10px 0 4px}
+select,input[type=text]{width:100%;padding:7px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--txt)}
+.btn{border:1.5px solid var(--ink);background:var(--card);color:var(--ink);padding:6px 10px;border-radius:6px;cursor:pointer;font-size:12px;margin:3px 3px 0 0}
+.btn:hover{background:var(--ink);color:var(--bg)}.btn.danger{border-color:var(--bad);color:var(--bad)}
+.pal{max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:6px;padding:4px}
+.pal div{display:flex;justify-content:space-between;align-items:center;padding:4px 6px;border-bottom:1px dashed var(--line);font-size:12px}
+.tag{font-size:10px;padding:1px 6px;border-radius:8px;border:1px solid currentColor;margin-left:4px}
+.tg1{color:var(--g1)}.tg2{color:var(--g2)}
+svg text{font-family:Arial,Helvetica,sans-serif;fill:var(--txt)}
+.stroke{stroke:var(--ink);fill:none;stroke-width:1.6}
+.status{margin-top:10px}.st{padding:6px 10px;border-radius:6px;margin:4px 0;border-left:4px solid;font-size:13px}
+.st.ok{border-color:var(--ok)}.st.bad{border-color:var(--bad)}.st.warn{border-color:var(--warn)}
+table{border-collapse:collapse;width:100%;font-size:12px}th,td{border:1px solid var(--line);padding:5px 6px;text-align:center}
+th{background:var(--ink);color:var(--bg);position:sticky;top:0}td:first-child{text-align:left}
+td.y{color:var(--ok);font-weight:bold}td.n{color:var(--bad);font-weight:bold}td.v{color:var(--warn);font-weight:bold}
+tr.hl td{outline:2px solid var(--warn)}td.hlc{background:rgba(201,138,0,.15)}
+.scroll{overflow:auto;max-height:560px}
+.cpucard h3{margin:4px 0;color:var(--ink);font-size:15px}.cpucard .k{color:var(--mut);font-size:12px}.cpucard ul{padding-left:18px;margin:6px 0;font-size:12px}
+.legend span{display:inline-block;margin-right:14px;font-size:12px}
+.mig{display:grid;grid-template-columns:1fr 60px 1fr;align-items:center;gap:6px;margin:5px 0}
+.mig .b{border:1.5px solid var(--g1);border-radius:6px;padding:6px 8px;font-size:12px}.mig .b.g2{border-color:var(--g2)}.mig .b.none{border-style:dashed;border-color:var(--warn);color:var(--warn)}
+.arrow{text-align:center;color:var(--ink);font-size:20px}
+.tl-info{min-height:60px}
+footer{color:var(--mut);font-size:11px;padding:0 28px 24px}
+.pfbtn{margin-left:auto;background:var(--ink)!important;color:var(--bg)!important}
+#pfBar,#pfHead,.pfonly{display:none}
+/* ---------- Printer-friendly view (screen preview + print) ---------- */
+html.pf{--ink:#00646E;--ink2:#0b3d44;--bg:#ffffff;--card:#ffffff;--line:#9aa9ab;--txt:#111;--mut:#444;--ok:#1e7a46;--bad:#b0281a;--warn:#9a6a00;--g2:#2f7a2f;--g1:#00646E}
+html.pf body{font-size:11px;background:#fff;color:#111}
+html.pf nav{display:none}
+html.pf #pfBar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;position:sticky;top:0;z-index:6;background:#eef5f5;border-bottom:1px solid var(--line);padding:8px 28px}
+html.pf #pfHead{display:block;padding:10px 28px 0;font-size:12px}
+html.pf .pfonly{display:block}html.pf table.pfonly{display:table;margin-top:8px}
+html.pf #anatList{font-size:11px;padding-left:18px;margin:8px 0 0}
+html.pf section{display:block!important;break-inside:auto;margin-bottom:18px;padding-top:6px;border-top:1px solid var(--line)}
+html.pf section:first-of-type{border-top:0}
+html.pf #builder .grid>.card:first-child,html.pf .btn:not(#pfBar .btn),html.pf .tl-info,html.pf #catQ,html.pf #catGen,html.pf #catType,html.pf .sub{display:none}
+html.pf #catalog .grid{display:none}
+html.pf .g2c{grid-template-columns:1fr}
+html.pf .scroll{max-height:none;overflow:visible}
+html.pf th{position:static}
+html.pf #rail{min-width:0!important}
+html.pf .card{border-color:#bbb;break-inside:avoid}
+html.pf #catalog .card,html.pf #matrix .card,html.pf #cpus .grid{break-inside:auto}
+html.pf .cpucard{break-inside:avoid}
+html.pf .g3{grid-template-columns:repeat(4,1fr)}
+html.pf #rail{max-height:270px}
+html.pf #builder .card{break-inside:auto}
+html.pf #status{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+html.pf .st{margin:2px 0;padding:3px 8px}
+html.pf #anatomy svg,html.pf #hspSvg{max-height:430px}
+html.pf #tl{max-height:300px}
+html.pf h2{break-after:avoid}
+html.pf tr{break-inside:avoid}
+html.pf *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@page{size:A4 landscape;margin:10mm}
+@media print{
+ :root,html{--ink:#00646E;--bg:#fff;--card:#fff;--line:#9aa9ab;--txt:#111;--mut:#444;--ok:#1e7a46;--bad:#b0281a;--warn:#9a6a00;--g2:#2f7a2f;--g1:#00646E}
+ #pfBar,nav{display:none!important}
+ header{padding:0 0 6px}main{padding:0;max-width:none}#pfHead{padding:6px 0 0}footer{padding:6px 0 0}
+ section{display:block!important}
+ html.pf section+section{break-before:page;border-top:0}
+ h2{break-after:avoid}
+ a{color:#111}
+}
+</style>
+</head>
+<body>
+<header>
+<h1>SIMATIC S7-1200 (G1) &amp; S7-1200 G2 — Interactive Hardware Compatibility Guide</h1>
+<p>Line-drawing companion to <b>S7-1200_G1_G2_Hardware_Compatibility.xlsx</b> · Status: 30 Dec 2026 · Based on official Siemens SIOS / Industry Mall data</p>
+</header>
+<nav id="nav">
+<button class="on" data-t="builder">① Station Builder</button>
+<button data-t="cpus">② CPU Families</button>
+<button data-t="anatomy">③ Station Anatomy</button>
+<button data-t="timeline">④ Firmware ↔ TIA Portal</button>
+<button data-t="matrix">⑤ Compatibility Matrix</button>
+<button data-t="catalog">⑥ Module Catalog</button>
+<button data-t="migration">⑦ G1 → G2 Migration</button>
+<button data-t="hsp">⑧ HSP Flow</button>
+<button id="pfBtn" type="button" class="pfbtn" title="Show all sections in a clean, printable layout">🖨 Printer-friendly view</button>
+</nav>
+<div id="pfBar" role="toolbar" aria-label="Printer-friendly view controls"><span>Printer-friendly view – all sections on one page, light theme, A4 landscape</span><span><button type="button" id="pfPrint" class="btn">Print / Save as PDF</button><button type="button" id="pfBack" class="btn">← Back to interactive view</button></span></div>
+<div id="pfHead"><b>S7-1200 (G1) &amp; S7-1200 G2 – Hardware Compatibility Reference</b> · Printed: <span id="pfDate"></span><br><span id="pfStation"></span></div>
+<main>
+
+<section id="builder" class="on">
+<h2>Station Builder — drag-free configurator</h2>
+<p class="sub">Select a CPU, add modules from the palette and watch the DIN-rail drawing and limit checks update. Incompatible modules are drawn in red with a ✘.</p>
+<div class="grid g2c">
+<div class="card">
+<label for="cpuSel">CPU</label><select id="cpuSel"></select>
+<label for="palFilter">Module palette (filter)</label>
+<input id="palFilter" type="text" placeholder="e.g. RS485, AI, relay, G2">
+<div style="margin:6px 0"><label style="display:inline;margin-right:8px"><input type="checkbox" id="onlyComp" checked> Show only compatible</label></div>
+<div class="pal" id="palette" aria-label="Module palette"></div>
+<div style="margin-top:8px"><button type="button" class="btn danger" id="clearBtn">Clear station</button><button type="button" class="btn" id="exampleBtn">Load example</button></div>
+</div>
+<div class="card">
+<div style="overflow-x:auto"><svg id="rail" width="100%" role="img" aria-label="DIN rail drawing of configured station"></svg></div>
+<div class="status" id="status" aria-live="polite"></div>
+</div>
+</div>
+</section>
+
+<section id="cpus">
+<h2>CPU Families at a glance</h2>
+<p class="sub">Line icons are drawn to relative scale within each generation (G1 widths per system manual; G2 shown schematically). Click a card to load it in the Station Builder.</p>
+<div class="legend"><span class="tg1">■ G1 – phase-out announced 01.11.2026</span><span class="tg2">■ G2 – active successor</span></div>
+<div class="grid g3" id="cpuCards" style="margin-top:10px"></div>
+</section>
+
+<section id="anatomy">
+<h2>Station anatomy — where each module type goes</h2>
+<p class="sub">Hover / tap a callout to read the rule. Left side = communication modules, front = boards, right side = signal modules.</p>
+<div class="card">
+<svg viewBox="0 0 1000 420" width="100%" role="img" aria-label="Anatomy drawing">
+<line x1="20" y1="300" x2="980" y2="300" class="stroke" stroke-dasharray="6 4"/><text x="25" y="318" font-size="11">35 mm DIN rail</text>
+<g id="anat"></g>
+</svg>
+<div class="st ok tl-info" id="anatInfo">Select a callout ① – ⑥.</div>
+<ol id="anatList" class="pfonly"></ol>
+</div>
+</section>
+
+<section id="timeline">
+<h2>Firmware ↔ minimum TIA Portal version</h2>
+<p class="sub">Click a firmware node. Rule: a newer TIA Portal can configure older firmware — never the reverse. New CPU firmware is not back-ported via HSP.</p>
+<div class="card"><svg id="tl" viewBox="0 0 1100 330" width="100%" role="img" aria-label="Firmware timeline"></svg>
+<div class="st ok tl-info" id="tlInfo">Select a node.</div>
+<table id="tlList" class="pfonly"></table></div>
+</section>
+
+<section id="matrix">
+<h2>Compatibility matrix</h2>
+<p class="sub">Click any cell to highlight its row and column. ✔ supported · ✘ not supported · ? announced/verify.</p>
+<div class="card scroll"><table id="mx"></table></div>
+</section>
+
+<section id="catalog">
+<h2>Module catalog</h2>
+<p class="sub">Search by name, article number, type or protocol.</p>
+<div class="card">
+<div class="grid" style="grid-template-columns:2fr 1fr 1fr;gap:8px">
+<input id="catQ" type="text" placeholder="Search… (e.g. 6ES7231, thermocouple, PROFIBUS)" aria-label="Search catalog">
+<select id="catGen" aria-label="Generation"><option value="">All generations</option><option>G1</option><option>G2</option></select>
+<select id="catType" aria-label="Type"><option value="">All types</option><option>SM</option><option>SB</option><option>CM</option><option>CB</option><option>CP</option><option>BB</option></select>
+</div>
+<p id="catCount" class="sub" style="margin-top:8px" aria-live="polite"></p>
+<div class="scroll"><table id="catT"></table></div>
+</div>
+</section>
+
+<section id="migration">
+<h2>G1 → G2 migration map</h2>
+<p class="sub">Per the official S7-1200 G2 Migration Overview. Dashed amber = no direct successor listed.</p>
+<div class="card" id="migList"></div>
+<div class="card" style="margin-top:12px"><svg viewBox="0 0 1000 120" width="100%" role="img" aria-label="Lifecycle bar">
+<line x1="40" y1="60" x2="960" y2="60" class="stroke"/>
+<g id="life"></g></svg></div>
+</section>
+
+<section id="hsp">
+<h2>Hardware Support Package (HSP) decision flow</h2>
+<p class="sub">Use this flow when a module or firmware version is missing from the TIA Portal hardware catalog.</p>
+<div class="card"><svg viewBox="0 0 1000 470" width="100%" role="img" aria-label="HSP decision flow" id="hspSvg"></svg></div>
+</section>
+</main>
+<footer>Sources: Siemens SIOS 109997791, 109973175, 109988346, 109990214, 109997336, 110008487, 109976907, 72341852, 109987798 and Industry Mall data sheets. Items marked "verify" were announced in the FW V4.2 release without published article numbers in the sources reviewed. Always confirm with the TIA Selection Tool before ordering.</footer>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const NS="http://www.w3.org/2000/svg";
+function el(t,a,txt){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e;}
+function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim();}
+
+/* ---------- DATA ---------- */
+const CPUS=[
+ {id:"1211C",gen:"G1",art:"6ES7211-1xE40-0XB0",sm:0,cm:3,tot:3,bd:1,pn:1,w:90,io:"6 DI / 4 DQ / 2 AI",mem:"75 KB work, 1 MB load",fw:"V4.7 → TIA V20"},
+ {id:"1212C",gen:"G1",art:"6ES7212-1xE40-0XB0",sm:2,cm:3,tot:5,bd:1,pn:1,w:90,io:"8 DI / 6 DQ / 2 AI",mem:"100 KB work, 2 MB load",fw:"V4.7 → TIA V20"},
+ {id:"1214C",gen:"G1",art:"6ES7214-1xG40-0XB0",sm:8,cm:3,tot:11,bd:1,pn:1,w:110,io:"14 DI / 10 DQ / 2 AI",mem:"150 KB work, 4 MB load",fw:"V4.7 → TIA V20"},
+ {id:"1215C",gen:"G1",art:"6ES7215-1xG40-0XB0",sm:8,cm:3,tot:11,bd:1,pn:2,w:130,io:"14 DI / 10 DQ / 2 AI / 2 AQ",mem:"200 KB work, 4 MB load",fw:"V4.7 → TIA V20"},
+ {id:"1217C",gen:"G1",art:"6ES7217-1AG40-0XB0",sm:8,cm:3,tot:11,bd:1,pn:2,w:150,io:"10 DI + 4 diff DI / 6 DQ + 4 diff DQ / 2 AI / 2 AQ",mem:"250 KB work, 4 MB load",fw:"V4.7 → TIA V20"},
+ {id:"1212FC",gen:"G1",f:1,art:"6ES7212-1xF40-0XB0",sm:2,cm:3,tot:5,bd:1,pn:1,w:90,io:"8 DI / 6 DQ / 2 AI",mem:"see datasheet",fw:"V4.7 → TIA V20 + Safety"},
+ {id:"1214FC",gen:"G1",f:1,art:"6ES7214-1xF40-0XB0",sm:8,cm:3,tot:11,bd:1,pn:1,w:110,io:"14 DI / 10 DQ / 2 AI",mem:"see datasheet",fw:"V4.7 → TIA V20 + Safety"},
+ {id:"1215FC",gen:"G1",f:1,art:"6ES7215-1xF40-0XB0",sm:8,cm:3,tot:11,bd:1,pn:2,w:130,io:"14 DI / 10 DQ / 2 AI / 2 AQ",mem:"see datasheet",fw:"V4.7 → TIA V20 + Safety"},
+ {id:"1212C G2",gen:"G2",art:"6ES7212-1xG50-0XB0",sm:6,cm:3,tot:6,bd:1,pn:2,w:95,io:"8 DI / 6 DQ",mem:"150 KB prog / 500 KB data, 8 MB load",fw:"V4.2 → TIA V21.1"},
+ {id:"1214C G2",gen:"G2",art:"6ES7214-1xH50-0XB0",sm:10,cm:3,tot:10,bd:2,pn:2,w:115,io:"14 DI / 10 DQ",mem:"300 KB prog / 750 KB data, 8 MB load",fw:"V4.2 → TIA V21.1"},
+ {id:"1212FC G2",gen:"G2",f:1,art:"6ES7212-1xF50-0XB0",sm:6,cm:3,tot:6,bd:1,pn:2,w:95,io:"see datasheet",mem:"8 MB load",fw:"V4.2 → TIA V21.1 + Safety"},
+ {id:"1214FC G2",gen:"G2",f:1,art:"6ES7214-1xF50-0XB0",sm:10,cm:3,tot:10,bd:2,pn:2,w:115,io:"see datasheet",mem:"8 MB load",fw:"V4.2 → TIA V21.1 + Safety"},
+ {id:"1216C G2",gen:"G2",art:"6ES7216-1AL51-0XB0",sm:null,cm:null,tot:null,bd:null,pn:"?",w:130,io:"14 DI / 10 DQ",mem:"300 KB prog / 1.5 MB data",fw:"V4.2 → TIA V21.1 (new)"},
+ {id:"1217C G2",gen:"G2",art:"6ES7217-1AM51-0XB0",sm:null,cm:null,tot:null,bd:null,pn:"?",w:140,io:"see datasheet",mem:"see datasheet",fw:"V4.2 → TIA V21.1 (new)"}
+];
+// type: SM (right), CM/CP (left), SB/CB/BB (board)
+const MODS=[
+ ["G1","SM","SM 1221 DI 8x24VDC","6ES7221-1BF32-0XB0","DI"],["G1","SM","SM 1221 DI 16x24VDC","6ES7221-1BH32-0XB0","DI"],
+ ["G1","SM","SM 1222 DQ 8x24VDC","6ES7222-1BF32-0XB0","DO"],["G1","SM","SM 1222 DQ 16x24VDC","6ES7222-1BH32-0XB0","DO"],["G1","SM","SM 1222 DQ 16x24VDC sink","6ES7222-1BH32-1XB0","DO"],
+ ["G1","SM","SM 1222 DQ 8xRelay","6ES7222-1HF32-0XB0","DO"],["G1","SM","SM 1222 DQ 8xRelay CO","6ES7222-1XF32-0XB0","DO"],["G1","SM","SM 1222 DQ 16xRelay","6ES7222-1HH32-0XB0","DO"],
+ ["G1","SM","SM 1223 DI8/DQ8 24VDC","6ES7223-1BH32-0XB0","DI/DO"],["G1","SM","SM 1223 DI16/DQ16 24VDC","6ES7223-1BL32-0XB0","DI/DO"],["G1","SM","SM 1223 DI16/DQ16 sink","6ES7223-1BL32-1XB0","DI/DO"],
+ ["G1","SM","SM 1223 DI8/DQ8 Relay","6ES7223-1PH32-0XB0","DI/DO"],["G1","SM","SM 1223 DI16/DQ16 Relay","6ES7223-1PL32-0XB0","DI/DO"],["G1","SM","SM 1223 DI8 230VAC/DQ8 Rly","6ES7223-1QH32-0XB0","DI/DO"],
+ ["G1","SM","SM 1231 AI 4x13bit","6ES7231-4HD32-0XB0","AI"],["G1","SM","SM 1231 AI 8x13bit","6ES7231-4HF32-0XB0","AI"],["G1","SM","SM 1231 AI 4x16bit","6ES7231-5ND32-0XB0","AI"],
+ ["G1","SM","SM 1231 AI 4xTC","6ES7231-5QD32-0XB0","AI-TC"],["G1","SM","SM 1231 AI 8xTC","6ES7231-5QF32-0XB0","AI-TC"],["G1","SM","SM 1231 AI 4xRTD","6ES7231-5PD32-0XB0","AI-RTD"],["G1","SM","SM 1231 AI 8xRTD","6ES7231-5PF32-0XB0","AI-RTD"],
+ ["G1","SM","SM 1232 AQ 2x14bit","6ES7232-4HB32-0XB0","AO"],["G1","SM","SM 1232 AQ 4x14bit","6ES7232-4HD32-0XB0","AO"],["G1","SM","SM 1234 AI4/AQ2","6ES7234-4HE32-0XB0","AI/AO"],
+ ["G1","SM","SM 1238 Energy Meter","6ES7238-5XA32-0XB0","Energy"],["G1","SM","SM 1278 4x IO-Link","6ES7278-4BD32-0XB0","IO-Link"],
+ ["G1","SM","SM 1226 F-DI 16","6ES7226-6BA32-0XB0","F-DI",1],["G1","SM","SM 1226 F-DQ 4","6ES7226-6DA32-0XB0","F-DO",1],["G1","SM","SM 1226 F-DQ 2xRly","6ES7226-6RA32-0XB0","F-DO",1],
+ ["G1","SB","SB 1221 DI 4x24VDC 200kHz","6ES7221-3BD30-0XB0","DI"],["G1","SB","SB 1221 DI 4x5VDC 200kHz","6ES7221-3AD30-0XB0","DI"],["G1","SB","SB 1222 DQ 4x24VDC 200kHz","6ES7222-1BD30-0XB0","DO"],["G1","SB","SB 1222 DQ 4x5VDC 200kHz","6ES7222-1AD30-0XB0","DO"],
+ ["G1","SB","SB 1223 DI2/DQ2 24VDC","6ES7223-0BD30-0XB0","DI/DO"],["G1","SB","SB 1223 DI2/DQ2 200kHz","6ES7223-3BD30-0XB0","DI/DO"],["G1","SB","SB 1223 DI2/DQ2 5V","6ES7223-3AD30-0XB0","DI/DO"],
+ ["G1","SB","SB 1231 AI 1x12bit","6ES7231-4HA30-0XB0","AI"],["G1","SB","SB 1231 TC 1x","6ES7231-5QA30-0XB0","AI-TC"],["G1","SB","SB 1231 RTD 1x","6ES7231-5PA30-0XB0","AI-RTD"],["G1","SB","SB 1232 AQ 1x12bit","6ES7232-4HA30-0XB0","AO"],
+ ["G1","CB","CB 1241 RS485","6ES7241-1CH30-1XB0","RS485"],["G1","BB","BB 1297 Battery","6ES7297-0AX30-0XA0","RTC"],
+ ["G1","CM","CM 1241 RS232","6ES7241-1AH32-0XB0","RS232"],["G1","CM","CM 1241 RS422/485","6ES7241-1CH32-0XB0","RS422/485"],
+ ["G1","CM","CM 1243-5 PROFIBUS DP master","6GK7243-5DX30-0XE0","PROFIBUS"],["G1","CM","CM 1242-5 PROFIBUS DP slave","6GK7242-5DX30-0XE0","PROFIBUS"],
+ ["G1","CM","CM 1243-2 AS-i master","3RK7243-2AA30-0XB0","AS-i"],["G1","CP","CP 1243-1 Ethernet/Telecontrol","6GK7243-1BX30-0XE0","Ethernet"],
+ ["G1","CP","CP 1243-7 LTE-EU","6GK7243-7KX30-0XE0","LTE"],["G1","CP","CP 1243-8 IRC","6GK7243-8RX30-0XE0","Telecontrol"],
+ ["G2","SM","SM 1221 DI 16x24VDC","6ES7221-1BH50-0XB0","DI"],["G2","SM","SM 1222 DQ 16x24VDC","6ES7222-5BH50-0XB0","DO"],["G2","SM","SM 1222 DQ 16xRelay","6ES7222-5HH50-0XB0","DO"],
+ ["G2","SM","SM 1223 DI8/DQ8 24VDC","6ES7223-5BH50-0XB0","DI/DO"],["G2","SM","SM 1223 DI8/DQ8 Relay","6ES7223-5PH50-0XB0","DI/DO"],
+ ["G2","SM","SM 1223 DI16/DQ16 24VDC","6ES7223-5BL50-0XB0","DI/DO","","FW V4.1"],["G2","SM","SM 1223 DI16/DQ16 Sink","6ES7223-5BL50-1XB0","DI/DO","","FW V4.1"],["G2","SM","SM 1223 DI16/DQ16 Relay","6ES7223-5PL50-0XB0","DI/DO","","FW V4.1"],
+ ["G2","SM","SM 1231 AI 8x14bit","6ES7231-4HF50-0XB0","AI"],["G2","SM","SM 1231 AI 8xTC","6ES7231-5QF50-0XB0","AI-TC","","HSP 0465 (V20)"],["G2","SM","SM 1231 AI 4xRTD","6ES7231-5PD50-0XB0","AI-RTD","","HSP 0465 (V20)"],
+ ["G2","SM","SM 1232 AQ 8x14bit","6ES7232-4HF50-0XB0","AO"],["G2","SM","SM 1233 AI4/AQ4","6ES7233-4HF50-0XB0","AI/AO"],
+ ["G2","SM","SM 1231 AI 4x16bit (new)","verify","AI","","FW V4.2"],["G2","SM","SM 1231 AI 8xRTD (new)","verify","AI-RTD","","FW V4.2"],["G2","SM","SM 1238 Energy Meter (new)","verify","Energy","","FW V4.2"],
+ ["G2","SM","SM 1222 DQ 8xRelay CO (new)","verify","DO","","FW V4.2"],["G2","SM","SM 1223 DI8 230VAC/DQ8 Rly (new)","verify","DI/DO","","FW V4.2"],
+ ["G2","SB","SB 1221 DI 8x24VDC 100kHz","6ES7221-3BF50-0XB0","DI"],["G2","SB","SB 1222 DQ 8x24VDC 100kHz","6ES7222-5BF50-0XB0","DO"],
+ ["G2","SB","SB 1223 DI4/DQ4 24VDC","6ES7223-7BF50-0XB0","DI/DO"],["G2","SB","SB 1223 DI4/DQ4 5VDC","6ES7223-7AF50-0XB0","DI/DO"],["G2","SB","SB 1225 DI/DQ 4x5V diff (new)","verify","DI/DO","","FW V4.2"],
+ ["G2","SB","SB 1231 AI 4x14bit","6ES7231-4HD50-0XB0","AI"],["G2","SB","SB 1231 AI 2xRTD","6ES7231-5PB50-0XB0","AI-RTD","","HSP 0465 (V20)"],["G2","SB","SB 1231 AI 4xTC","6ES7231-5QD50-0XB0","AI-TC","","HSP 0465 (V20)"],
+ ["G2","SB","SB 1232 AQ 4x14bit","6ES7232-4HD50-0XB0","AO"],["G2","SB","SB 1233 AI2/AQ2","6ES7233-4HD50-0XB0","AI/AO"],
+ ["G2","CB","CB 1241 RS485","6ES7241-1CA50-0XB0","RS485","","CPU FW ≥ V1.0.1"],["G2","BB","BB 1297 Battery","6ES7297-4AX50-0XA0","RTC","","FW V4.1"],
+ ["G2","CM","CM 1241 RS232/422/485","6ES7241-1EA50-0XB0","RS232/422/485","","CPU FW ≥ V1.0.1"],["G2","CP","CP 1243-1 Ethernet/MQTT/DNP3","6GK7243-1BX50-0XE0","Ethernet","","FW V4.1"],
+ ["G2","CP","CP 1243-5 PROFIBUS DP (new)","verify","PROFIBUS","","FW V4.2"]
+].map((m,i)=>({i,gen:m[0],t:m[1],name:m[2],art:m[3],fn:m[4],safe:m[5]===1,req:m[6]||""}));
+const side=t=>t==="SM"?"R":(t==="CM"||t==="CP")?"L":"B";
+
+/* ---------- NAV ---------- */
+$$("#nav button").forEach(b=>b.addEventListener("click",()=>show(b.dataset.t)));
+function show(t){$$("#nav button").forEach(x=>x.classList.toggle("on",x.dataset.t===t));$$("section").forEach(s=>s.classList.toggle("on",s.id===t));}
+
+/* ---------- BUILDER ---------- */
+let station=[];
+const cpuSel=$("#cpuSel");
+CPUS.forEach((c,i)=>{const o=document.createElement("option");o.value=i;o.textContent=`CPU ${c.id} (${c.gen}${c.f?" F":""})`;cpuSel.appendChild(o);});
+cpuSel.value=9;
+function cpu(){return CPUS[+cpuSel.value]||CPUS[0];}
+function compat(m,c){
+ if(m.gen!==c.gen) return {ok:false,why:`${m.gen} module on a ${c.gen} CPU – generations are not interchangeable`};
+ if(m.safe && !c.f) return {ok:false,why:"F-module requires a fail-safe (F) CPU"};
+ if(m.t==="SM" && c.sm===0) return {ok:false,why:`CPU ${c.id} has no signal-module slots`};
+ return {ok:true,why:m.req};
+}
+function renderPalette(){
+ const q=$("#palFilter").value.trim().toLowerCase(), only=$("#onlyComp").checked, c=cpu();
+ const p=$("#palette");p.innerHTML="";
+ MODS.filter(m=>(!q||(m.name+m.art+m.fn+m.gen+m.t).toLowerCase().includes(q))).filter(m=>!only||compat(m,c).ok).forEach(m=>{
+  const d=document.createElement("div");const cp=compat(m,c);
+  d.innerHTML=`<span>${m.name}<span class="tag ${m.gen==="G1"?"tg1":"tg2"}">${m.gen}</span><span class="tag">${m.t}</span>${cp.ok?"":' <span style="color:var(--bad)">✘</span>'}</span>`;
+  const b=document.createElement("button");b.type="button";b.className="btn";b.textContent="+ Add";b.setAttribute("aria-label","Add "+m.name);
+  b.addEventListener("click",()=>{station.push(m.i);draw();});d.appendChild(b);p.appendChild(d);
+ });
+ if(!p.children.length)p.innerHTML='<div>No modules match.</div>';
+}
+function draw(){
+ const c=cpu(), svg=$("#rail");svg.innerHTML="";
+ const ink=css("--ink"),bad=css("--bad"),g2=css("--g2"),mut=css("--mut");
+ const L=station.map(i=>MODS[i]).filter(m=>side(m.t)==="L"), R=station.map(i=>MODS[i]).filter(m=>side(m.t)==="R"), B=station.map(i=>MODS[i]).filter(m=>side(m.t)==="B");
+ const sc=1.35, cmW=(c.gen==="G1"?30:30)*sc, smW=(c.gen==="G1"?45:30)*sc, cw=c.w*sc, H=c.gen==="G1"?100*sc:125*sc, top=40;
+ const total=L.length*cmW+cw+R.length*smW+60; const W=Math.max(total,700); svg.setAttribute("viewBox",`0 0 ${W} 260`); svg.style.minWidth=Math.min(W,1100)*0.75+"px";
+ svg.appendChild(el("line",{x1:10,y1:top+H*0.55,x2:W-10,y2:top+H*0.55,stroke:mut,"stroke-dasharray":"7 5","stroke-width":1.2}));
+ svg.appendChild(el("text",{x:12,y:22,"font-size":10,fill:mut},"- - - 35 mm DIN rail"));
+ let x=20;
+ const modBox=(m,w,lbl,idx)=>{
+  const cp=compat(m,c);const col=cp.ok?ink:bad;
+  const g=el("g",{style:"cursor:pointer",tabindex:0,role:"button","aria-label":"Remove "+m.name});
+  g.appendChild(el("rect",{x,y:top,width:w-4,height:H,rx:4,fill:"none",stroke:col,"stroke-width":cp.ok?1.6:2.4,"stroke-dasharray":cp.ok?"":"5 3"}));
+  for(let k=0;k<3;k++)g.appendChild(el("line",{x1:x+5,y1:top+12+k*6,x2:x+w-9,y2:top+12+k*6,stroke:col,"stroke-width":.8}));
+  g.appendChild(el("rect",{x:x+5,y:top+H-24,width:w-14,height:14,rx:2,fill:"none",stroke:col,"stroke-width":.8}));
+  const t=el("text",{x:x+w/2-2,y:top+H/2,"font-size":10,"text-anchor":"middle",transform:`rotate(-90 ${x+w/2-2} ${top+H/2})`,fill:col},(cp.ok?"":"✘ ")+m.name.replace(/\s\(new\)/,""));
+  g.appendChild(t);
+  g.appendChild(el("text",{x:x+w/2-2,y:top+H+14,"font-size":9,"text-anchor":"middle",fill:mut},lbl));
+  const rm=()=>{station.splice(station.indexOf(m.i),1);draw();};
+  g.addEventListener("click",rm);g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();rm();}});
+  svg.appendChild(g);x+=w;
+ };
+ L.slice().reverse().forEach((m,k)=>modBox(m,cmW,m.t+" "+(L.length-k)));
+ // CPU
+ const cx=x;const gC=el("g");
+ gC.appendChild(el("rect",{x:cx,y:top,width:cw-4,height:H,rx:6,fill:"none",stroke:c.gen==="G2"?g2:ink,"stroke-width":2.2}));
+ gC.appendChild(el("text",{x:cx+8,y:top+16,"font-size":12,"font-weight":"bold",fill:c.gen==="G2"?g2:ink},"CPU "+c.id));
+ gC.appendChild(el("text",{x:cx+8,y:top+29,"font-size":9,fill:mut},c.art));
+ for(let k=0;k<12;k++)gC.appendChild(el("circle",{cx:cx+10+k*((cw-24)/11),cy:top+40,r:2.2,fill:"none",stroke:ink}));
+ for(let k=0;k<12;k++)gC.appendChild(el("circle",{cx:cx+10+k*((cw-24)/11),cy:top+H-10,r:2.2,fill:"none",stroke:ink}));
+ const pnN=typeof c.pn==="number"?c.pn:1;for(let k=0;k<pnN;k++){gC.appendChild(el("rect",{x:cx+8+k*22,y:top+H-32,width:18,height:14,fill:"none",stroke:ink}));}
+ gC.appendChild(el("text",{x:cx+8,y:top+H-36,"font-size":8,fill:mut},"PN X1"));
+ const slots=c.bd==null?1:c.bd, sw=(cw-24)/Math.max(slots,1);
+ for(let s=0;s<slots;s++){
+  const m=B[s];const sx=cx+8+s*sw,sy=top+52,sh=H-96;
+  const ok=m?compat(m,c).ok:true;
+  gC.appendChild(el("rect",{x:sx,y:sy,width:sw-6,height:sh,rx:3,fill:"none",stroke:m?(ok?ink:bad):mut,"stroke-dasharray":m?"":"3 3","stroke-width":m?1.6:1}));
+  gC.appendChild(el("text",{x:sx+(sw-6)/2,y:sy+sh/2+3,"font-size":9,"text-anchor":"middle",fill:m?(ok?ink:bad):mut},m?((ok?"":"✘ ")+m.name.split(" ").slice(0,2).join(" ")):"board slot"));
+  if(m){const mm=m;const hit=el("rect",{x:sx,y:sy,width:sw-6,height:sh,fill:"transparent",style:"cursor:pointer",tabindex:0,role:"button","aria-label":"Remove "+m.name});
+   const rm=()=>{station.splice(station.indexOf(mm.i),1);draw();};hit.addEventListener("click",rm);hit.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();rm();}});gC.appendChild(hit);}
+ }
+ svg.appendChild(gC);x+=cw;
+ R.forEach((m,k)=>modBox(m,smW,"SM "+(k+1)));
+ svg.appendChild(el("text",{x:20,y:top+H+40,"font-size":11,fill:mut},"← Communication modules (left)       CPU with front board slot(s)       Signal modules (right) →     · click a module to remove it"));
+ // status
+ const st=$("#status");st.innerHTML="";
+ const add=(cls,t)=>{const d=document.createElement("div");d.className="st "+cls;d.textContent=t;st.appendChild(d);};
+ const lim=(n,max,label)=>{if(max==null)add("warn",`${label}: ${n} – limit not yet published for CPU ${c.id} (verify in CPU 1216/1217 manual)`);else add(n<=max?"ok":"bad",`${label}: ${n} / ${max} ${n<=max?"✔ OK":"✘ EXCEEDS LIMIT"}`);};
+ lim(R.length,c.sm,"Signal modules");lim(L.length,c.cm,"Comm modules (CM/CP)");lim(R.length+L.length,c.tot,"Total expansion modules");lim(B.length,c.bd,"Boards (SB/CB/BB)");
+ const bads=station.map(i=>MODS[i]).filter(m=>!compat(m,c).ok);
+ [...new Set(bads.map(m=>m.name+" → "+compat(m,c).why))].forEach(t=>add("bad","✘ "+t));
+ const reqs=[...new Set(station.map(i=>MODS[i]).filter(m=>compat(m,c).ok&&m.req).map(m=>m.name+": requires "+m.req))];reqs.forEach(t=>add("warn","⚠ "+t));
+ const ver=station.map(i=>MODS[i]).filter(m=>m.art==="verify");if(ver.length)add("warn","⚠ Article number not yet published for: "+[...new Set(ver.map(m=>m.name))].join(", "));
+ add("ok","Engineering: "+c.fw+(c.gen==="G1"?" · G1 lifecycle: phase-out announced 01.11.2026":""));
+ renderPalette();
+}
+cpuSel.addEventListener("change",draw);$("#palFilter").addEventListener("input",renderPalette);$("#onlyComp").addEventListener("change",renderPalette);
+$("#clearBtn").addEventListener("click",()=>{station=[];draw();});
+$("#exampleBtn").addEventListener("click",()=>{cpuSel.value=9;const f=n=>MODS.find(m=>m.gen==="G2"&&m.name===n).i;station=[f("CM 1241 RS232/422/485"),f("SB 1231 AI 4x14bit"),f("CB 1241 RS485"),f("SM 1221 DI 16x24VDC"),f("SM 1222 DQ 16xRelay"),f("SM 1231 AI 8x14bit"),f("SM 1232 AQ 8x14bit")];draw();});
+
+/* ---------- CPU CARDS ---------- */
+const cc=$("#cpuCards");
+CPUS.forEach((c,i)=>{
+ const d=document.createElement("div");d.className="card cpucard";d.tabIndex=0;d.style.cursor="pointer";
+ const col=c.gen==="G2"?"var(--g2)":"var(--g1)";
+ const w=c.w*0.9,h=c.gen==="G1"?70:88;
+ d.innerHTML=`<svg width="100%" height="${h+16}" viewBox="0 0 220 ${h+16}" aria-hidden="true">
+ <rect x="${(220-w)/2}" y="6" width="${w}" height="${h}" rx="5" fill="none" stroke="${col}" stroke-width="1.8"/>
+ <rect x="${(220-w)/2+8}" y="${6+h*0.35}" width="${w-16}" height="${h*0.32}" rx="2" fill="none" stroke="${col}" stroke-dasharray="3 3"/>
+ ${Array.from({length:10},(_,k)=>`<circle cx="${(220-w)/2+8+k*((w-16)/9)}" cy="16" r="1.8" fill="none" stroke="${col}"/><circle cx="${(220-w)/2+8+k*((w-16)/9)}" cy="${h-2}" r="1.8" fill="none" stroke="${col}"/>`).join("")}
+ ${Array.from({length:(typeof c.pn==="number"?c.pn:1)},(_,k)=>`<rect x="${(220-w)/2+8+k*16}" y="${h-18}" width="13" height="9" fill="none" stroke="${col}"/>`).join("")}
+ ${c.f?`<text x="${(220+w)/2-14}" y="22" font-size="11" fill="${col}" font-weight="bold">F</text>`:""}
+ </svg>
+ <h3>CPU ${c.id}</h3><div class="k">${c.gen==="G2"?"S7-1200 G2":"S7-1200 (G1)"} · ${c.art}</div>
+ <ul><li>Onboard: ${c.io}</li><li>Memory: ${c.mem}</li><li>Max SM / CM / boards: ${c.sm??"verify"} / ${c.cm??"verify"} / ${c.bd??"verify"}${c.gen==="G2"&&c.tot?` (SM+CM ≤ ${c.tot})`:""}</li><li>PROFINET ports: ${c.pn}</li><li>Firmware: ${c.fw}</li></ul>`;
+ const go=()=>{cpuSel.value=i;station=[];draw();show("builder");};
+ d.addEventListener("click",go);d.addEventListener("keydown",e=>{if(e.key==="Enter"){go();}});cc.appendChild(d);
+});
+
+/* ---------- ANATOMY ---------- */
+function renderAnat(){
+ const g=$("#anat");g.innerHTML="";const ink=css("--ink"),g2=css("--g2");
+ const box=(x,y,w,h,lbl,dash)=>{g.appendChild(el("rect",{x,y,width:w,height:h,rx:5,class:"stroke","stroke-dasharray":dash||""}));if(lbl)g.appendChild(el("text",{x:x+w/2,y:y+h/2,"font-size":11,"text-anchor":"middle",transform:`rotate(-90 ${x+w/2} ${y+h/2})`},lbl));};
+ [120,165,210].forEach((x,k)=>box(x,170,42,170,"CM "+(3-k)));
+ box(255,160,230,190,"");g.appendChild(el("text",{x:270,y:182,"font-size":14,"font-weight":"bold",fill:ink},"CPU"));
+ box(275,215,90,80,"",""); box(375,215,90,80,"","4 3");
+ g.appendChild(el("text",{x:320,y:258,"font-size":11,"text-anchor":"middle"},"SB/CB/BB"));g.appendChild(el("text",{x:420,y:258,"font-size":11,"text-anchor":"middle"},"2nd slot*"));
+ g.appendChild(el("rect",{x:272,y:320,width:18,height:12,class:"stroke"}));g.appendChild(el("rect",{x:294,y:320,width:18,height:12,class:"stroke"}));
+ [490,540,590,640,690].forEach((x,k)=>box(x,170,46,170,"SM "+(k+1)));
+ g.appendChild(el("text",{x:745,y:260,"font-size":20,fill:ink},"…"));
+ const call=[
+  [140,120,"①","Communication modules (CM/CP) mount LEFT of the CPU. Max 3 on every G1 and G2 CPU. On G2 they also count toward the expansion-module total (1212: 6, 1214: 10)."],
+  [360,120,"②","CPU: G1 1211C–1217C / F-CPUs (…-1xx40) or G2 1212C–1217C / F-CPUs (…-1xx5x). All G2 CPUs have 2 PROFINET ports."],
+  [440,372,"③","Board slot on the CPU front: SB, CB 1241 or BB 1297. G1: 1 slot. G2 1212: 1 slot; G2 1214: 2 slots (*). Boards don't increase the footprint."],
+  [610,120,"④","Signal modules (SM) mount RIGHT of the CPU. G1: 1211C = 0, 1212C/FC = 2, others = 8. G2: SMs = expansion total − CMs."],
+  [292,372,"⑤","Onboard PROFINET: G1 1211C/1212C/1214C = 1 port; 1215C/1217C = 2 ports. G2: 2 ports, RT/IRT, MRP/MRPD, up to 31 IO devices."],
+  [850,200,"⑥","Generations never mix: G1 modules (…30/…32) do not fit G2 CPUs, and G2 modules (…50) do not fit G1 CPUs."]
+ ];
+ call.forEach(([x,y,n,t])=>{const cg=el("g",{style:"cursor:pointer",tabindex:0,role:"button","aria-label":"Callout "+n});
+  cg.appendChild(el("circle",{cx:x,cy:y,r:15,fill:"none",stroke:g2,"stroke-width":2}));cg.appendChild(el("text",{x,y:y+5,"font-size":14,"text-anchor":"middle",fill:g2},n));
+  const f=()=>{$("#anatInfo").textContent=n+" "+t;};cg.addEventListener("mouseenter",f);cg.addEventListener("click",f);cg.addEventListener("focus",f);g.appendChild(cg);});
+ g.appendChild(el("text",{x:800,y:240,"font-size":11},"G1 ✘ G2"));
+ $("#anatList").innerHTML=call.map(c=>`<li><b>${c[2]}</b> ${c[3]}</li>`).join("");
+}
+
+/* ---------- TIMELINE ---------- */
+function renderTL(){
+ const s=$("#tl");s.innerHTML="";const ink=css("--ink"),g2=css("--g2"),mut=css("--mut");
+ s.appendChild(el("text",{x:10,y:30,"font-size":13,"font-weight":"bold",fill:ink},"S7-1200 (G1)"));
+ s.appendChild(el("text",{x:10,y:200,"font-size":13,"font-weight":"bold",fill:g2},"S7-1200 G2"));
+ s.appendChild(el("line",{x1:30,y1:90,x2:1080,y2:90,stroke:ink,"stroke-width":2}));
+ s.appendChild(el("line",{x1:610,y1:260,x2:1080,y2:260,stroke:g2,"stroke-width":2}));
+ const g1=[["V4.0","V13","All V4 CPUs (…-1xx40) can be updated up to V4.7. (system-manual history – verify)"],["V4.1","V13 SP1","Fail-safe CPUs introduced."],["V4.2","V14",""],["V4.3","V15","(system-manual history – verify)"],["V4.4","V16","OPC UA server."],["V4.5","V17",""],["V4.6","V18","Highest G1 firmware selectable in TIA V19."],["V4.7","V20","UMAC, Syslog, SNMP community strings. NOT available in TIA V19 – no HSP. Latest point release e.g. V4.7.4 (1214C DC/DC/DC)."]];
+ g1.forEach((d,k)=>{const x=60+k*135;node(x,90,d[0],"TIA "+d[1],ink,`G1 FW ${d[0]} → minimum STEP 7 ${d[1]}. ${d[2]}`);});
+ const g2d=[["V1.0.x","V20","Launch Jan 2025 (CPU 1212C/1214C + F). FW ≥ V1.0.1 + HSP 0465 for CM 1241/CB 1241/TC/RTD."],["V4.1","V21","OPC UA, PTO motion, CP 1243-1, BB 1297, SM 1223 16-ch variants, PLCSIM Adv. V8.0. Latest V4.1.6."],["V4.2","V21.1","Nov 2026: CPU 1216C/1217C, configuration control, CP 1243-5, SB 1225, new SMs. Current release V4.2.0."]];
+ g2d.forEach((d,k)=>{const x=660+k*180;node(x,260,d[0],"TIA "+d[1],g2,`G2 FW ${d[0]} → minimum TIA Portal ${d[1]}. ${d[2]}`);});
+ $("#tlList").innerHTML="<thead><tr><th>Generation</th><th>Firmware</th><th>Min. TIA Portal</th><th>Notes</th></tr></thead><tbody>"+g1.map(d=>`<tr><td>G1</td><td>${d[0]}</td><td>${d[1]}</td><td style='text-align:left'>${d[2]||"—"}</td></tr>`).join("")+g2d.map(d=>`<tr><td>G2</td><td>${d[0]}</td><td>${d[1]}</td><td style='text-align:left'>${d[2]}</td></tr>`).join("")+"</tbody>";
+ s.appendChild(el("text",{x:200,y:200,"font-size":11,fill:mut},"TIA V20 is the first version supporting G2 ↓  ·  older STEP 7 versions: ✘ not supported"));
+ function node(x,y,a,b,col,info){const g=el("g",{style:"cursor:pointer",tabindex:0,role:"button","aria-label":info});
+  g.appendChild(el("circle",{cx:x,cy:y,r:16,fill:"none",stroke:col,"stroke-width":2.2}));
+  g.appendChild(el("text",{x,y:y-26,"font-size":12,"text-anchor":"middle","font-weight":"bold",fill:col},a));
+  g.appendChild(el("line",{x1:x,y1:y+16,x2:x,y2:y+36,stroke:col,"stroke-dasharray":"3 3"}));
+  g.appendChild(el("rect",{x:x-40,y:y+36,width:80,height:22,rx:11,fill:"none",stroke:col}));
+  g.appendChild(el("text",{x,y:y+51,"font-size":11,"text-anchor":"middle"},b));
+  const f=()=>{$("#tlInfo").textContent=info;};g.addEventListener("click",f);g.addEventListener("mouseenter",f);g.addEventListener("focus",f);s.appendChild(g);}
+}
+
+/* ---------- MATRIX ---------- */
+(function(){
+ const cols=["1211C","1212C","1214C","1215C","1217C","1212FC","1214FC","1215FC","1212C G2","1214C G2","1212FC G2","1214FC G2","1216C G2","1217C G2"];
+ const g1sm=["✘","✔2","✔8","✔8","✔8","✔2","✔8","✔8","✘","✘","✘","✘","✘","✘"],g1all=[...Array(8).fill("✔"),...Array(6).fill("✘")],g2all=[...Array(8).fill("✘"),"✔","✔","✔","✔","?","?"];
+ const rows=[["G1 SM digital (…32)",g1sm],["G1 SM analog/TC/RTD",g1sm],["G1 SM 1238 / SM 1278",g1sm],["G1 SM 1226 F-modules",["✘","✘","✘","✘","✘","✔2","✔8","✔8","✘","✘","✘","✘","✘","✘"]],
+  ["G1 SB / CB / BB (1 slot)",g1all],["G1 CM 1241 RS232/RS422/485",g1all],["G1 CM 1243-5 / 1242-5 PROFIBUS",g1all],["G1 CP 1243-1/-7/-8, CM 1243-2",g1all],
+  ["G2 SM digital/analog (…50)",[...Array(8).fill("✘"),"✔≤6","✔≤10","✔≤6","✔≤10","?","?"]],["G2 SB/CB/BB",[...Array(8).fill("✘"),"✔1","✔2","✔1","✔2","?","?"]],
+  ["G2 CM 1241 RS232/422/485",g2all],["G2 CP 1243-1",g2all],["G2 CP 1243-5 PROFIBUS (FW V4.2)",g2all]];
+ const t=$("#mx");let h="<thead><tr><th>Module family</th>"+cols.map(c=>`<th>${c}</th>`).join("")+"</tr></thead><tbody>";
+ rows.forEach(r=>{h+="<tr><td>"+r[0]+"</td>"+r[1].map(v=>`<td class="${v.startsWith("✔")?"y":v==="?"?"v":"n"}" tabindex="0">${v}</td>`).join("")+"</tr>";});
+ t.innerHTML=h+"</tbody>";
+ t.addEventListener("click",e=>{const td=e.target.closest("td");if(!td)return;const ci=td.cellIndex;$$("#mx tr").forEach(tr=>tr.classList.remove("hl"));$$("#mx td").forEach(x=>x.classList.remove("hlc"));
+  td.parentElement.classList.add("hl");if(ci>0)$$("#mx tbody tr").forEach(tr=>tr.cells[ci].classList.add("hlc"));});
+})();
+
+/* ---------- CATALOG ---------- */
+function renderCat(){
+ const q=$("#catQ").value.trim().toLowerCase(),g=$("#catGen").value,t=$("#catType").value;
+ const list=MODS.filter(m=>(!g||m.gen===g)&&(!t||m.t===t)&&(!q||(m.name+" "+m.art+" "+m.fn+" "+m.req).toLowerCase().includes(q)));
+ $("#catCount").textContent=list.length+" module(s) shown";
+ $("#catT").innerHTML="<thead><tr><th>Gen</th><th>Type</th><th>Module</th><th>Article No.</th><th>Function</th><th>Mounts</th><th>Prerequisite</th><th>Not compatible with</th></tr></thead><tbody>"+
+ list.map(m=>`<tr><td class="${m.gen==="G1"?"tg1":"tg2"}">${m.gen}</td><td>${m.t}</td><td style="text-align:left">${m.name}</td><td>${m.art==="verify"?'<span style="color:var(--warn)">verify</span>':m.art}</td><td>${m.fn}</td><td>${side(m.t)==="L"?"Left of CPU":side(m.t)==="R"?"Right of CPU":"CPU front slot"}</td><td>${m.req||"—"}</td><td class="n">${m.gen==="G1"?"All G2 CPUs"+(m.t==="SM"?"; CPU 1211C":""):"All G1 CPUs"}${m.safe?"; non-F CPUs":""}</td></tr>`).join("")+"</tbody>";
+}
+["#catQ","#catGen","#catType"].forEach(s=>$(s).addEventListener("input",renderCat));
+
+/* ---------- MIGRATION ---------- */
+function renderMig(){
+ const m=[["CPU 1212C DC/DC/DC · 6ES7212-1AE40-0XB0","CPU 1212C G2 · 6ES7212-1AG50-0XB0"],["CPU 1214C DC/DC/DC · 6ES7214-1AG40-0XB0","CPU 1214C G2 · 6ES7214-1AH50-0XB0"],
+ ["SM 1221 16 DI · 6ES7221-1BH32-0XB0","6ES7221-1BH50-0XB0"],["SM 1222 16 DO relay · 6ES7222-1HH32-0XB0","6ES7222-5HH50-0XB0"],["SM 1222 16 DO 24 V DC · 6ES7222-1BH32-0XB0","6ES7222-5BH50-0XB0"],
+ ["SM 1223 8DI/8DO relay · 6ES7223-1PH32-0XB0","6ES7223-5PH50-0XB0"],["SM 1223 8DI/8DO DC · 6ES7223-1BH32-0XB0","6ES7223-5BH50-0XB0"],["SM 1223 16DI/16DO · 6ES7223-1BL32-0XB0","6ES7223-5BL50-0XB0"],
+ ["SM 1223 16DI/16DO sink · 6ES7223-1BL32-1XB0","6ES7223-5BL50-1XB0"],["SM 1223 16DI/16DO relay · 6ES7223-1PL32-0XB0","6ES7223-5PL50-0XB0"],
+ ["CM 1241 RS232 / RS422/485 · -1AH32 / -1CH32","CM 1241 RS232/422/485 · 6ES7241-1EA50-0XB0"],["CB 1241 RS485 · 6ES7241-1CH30-1XB0","6ES7241-1CA50-0XB0"],["CP 1243-1 · 6GK7243-1BX30-0XE0","6GK7243-1BX50-0XE0"],["BB 1297 · 6ES7297-0AX30-0XA0","6ES7297-4AX50-0XA0"],
+ ["SM 1221 8 DI · 6ES7221-1BF32-0XB0",null],["SM 1222 8 DO changeover · 6ES7222-1XF32-0XB0",null],["SM 1222 8 DO 24 V DC · 6ES7222-1BF32-0XB0",null]];
+ $("#migList").innerHTML=m.map(([a,b])=>`<div class="mig"><div class="b">${a}</div><div class="arrow" aria-hidden="true">${b?"➜":"⇢"}</div><div class="b ${b?"g2":"none"}">${b||"No direct successor listed – use 16-channel G2 module (verify per project)"}</div></div>`).join("");
+ const g=$("#life");g.innerHTML="";const ink=css("--ink"),bad=css("--bad"),g2=css("--g2");
+ [[60,"Jan 2025","G2 delivery release",g2],[330,"01.11.2026","G1 phase-out announced (PM400)",bad],[600,"~01.10.2027","G1 new parts end",bad],[900,"2036","G1 spare parts end",bad]].forEach(([x,d,t,c])=>{
+  g.appendChild(el("circle",{cx:x,cy:60,r:8,fill:"none",stroke:c,"stroke-width":2.4}));g.appendChild(el("text",{x,y:38,"font-size":12,"text-anchor":"middle","font-weight":"bold",fill:c},d));g.appendChild(el("text",{x,y:90,"font-size":11,"text-anchor":"middle"},t));});
+}
+
+/* ---------- HSP FLOW ---------- */
+function renderHSP(){
+ const s=$("#hspSvg");s.innerHTML="";const ink=css("--ink"),ok=css("--ok"),bad=css("--bad"),warn=css("--warn");
+ const box=(x,y,w,h,t,col,diamond)=>{const g=el("g");
+  if(diamond){g.appendChild(el("polygon",{points:`${x+w/2},${y} ${x+w},${y+h/2} ${x+w/2},${y+h} ${x},${y+h/2}`,fill:"none",stroke:col||ink,"stroke-width":1.8}));}
+  else g.appendChild(el("rect",{x,y,width:w,height:h,rx:8,fill:"none",stroke:col||ink,"stroke-width":1.8}));
+  t.split("|").forEach((ln,i,a)=>g.appendChild(el("text",{x:x+w/2,y:y+h/2+4+(i-(a.length-1)/2)*14,"font-size":11.5,"text-anchor":"middle"},ln)));s.appendChild(g);};
+ const arr=(x1,y1,x2,y2,l)=>{s.appendChild(el("line",{x1,y1,x2,y2,stroke:ink,"stroke-width":1.5,"marker-end":"url(#ah)"}));if(l)s.appendChild(el("text",{x:(x1+x2)/2+6,y:(y1+y2)/2-4,"font-size":11,fill:ink},l));};
+ const defs=el("defs");const mk=el("marker",{id:"ah",markerWidth:10,markerHeight:10,refX:9,refY:5,orient:"auto"});mk.appendChild(el("path",{d:"M0,0 L10,5 L0,10 z",fill:ink}));defs.appendChild(mk);s.appendChild(defs);
+ box(380,10,240,46,"Module / FW missing in|TIA hardware catalog?");
+ box(390,90,220,80,"New CPU family or|new CPU firmware?",warn,true);
+ arr(500,56,500,90);
+ box(40,105,260,52,"Upgrade TIA Portal|(e.g. G2 V4.1 → V21, V4.2 → V21.1)",bad);arr(390,130,300,130,"Yes");
+ box(390,215,220,80,"Is an HSP listed for|your TIA version?",warn,true);arr(500,170,500,215,"No");
+ box(700,225,260,60,"Download from entry 72341852|e.g. HSP_V20_0465_001_S71200G2|_Phase2_1.0.isp20",ok);arr(610,255,700,255,"Yes");
+ box(40,230,260,52,"No HSP → upgrade TIA Portal|(e.g. G1 FW V4.7 needs V20)",bad);arr(390,255,300,255,"No");
+ box(700,320,260,60,"TIA: Options › Support packages ›|Add from file system › Install|(procedure: entry 54163658)",ok);arr(830,285,830,320);
+ box(700,410,260,46,"Restart TIA Portal → module|appears in hardware catalog",ok);arr(830,380,830,410);
+}
+
+/* ---------- PRINTER-FRIENDLY VIEW ---------- */
+function renderAll(){renderAnat();renderTL();renderMig();renderHSP();renderCat();draw();}
+let pfSaved=null;
+function enterPF(){
+ if(document.documentElement.classList.contains("pf"))return;
+ pfSaved={q:$("#catQ").value,g:$("#catGen").value,t:$("#catType").value,tab:($$("#nav button.on")[0]||{}).dataset?.t||"builder"};
+ $("#catQ").value="";$("#catGen").value="";$("#catType").value="";
+ document.documentElement.classList.add("pf");
+ const c=cpu(),mods=station.map(i=>MODS[i]);
+ $("#pfDate").textContent=new Date().toLocaleString();
+ $("#pfStation").innerHTML=`<b>Configured station:</b> CPU ${c.id} (${c.art}) · ${mods.length?mods.length+" module(s): "+mods.map(m=>m.name+(m.art!=="verify"?" ["+m.art+"]":" [verify]")).join("; "):"no modules added"}`;
+ renderAll();window.scrollTo(0,0);
+}
+function exitPF(){
+ if(!document.documentElement.classList.contains("pf"))return;
+ document.documentElement.classList.remove("pf");
+ if(pfSaved){$("#catQ").value=pfSaved.q;$("#catGen").value=pfSaved.g;$("#catType").value=pfSaved.t;}
+ renderAll();if(pfSaved)show(pfSaved.tab);pfSaved=null;
+}
+let printedFromInteractive=false;
+window.addEventListener("beforeprint",()=>{if(!document.documentElement.classList.contains("pf")){printedFromInteractive=true;enterPF();}});
+window.addEventListener("afterprint",()=>{if(printedFromInteractive){printedFromInteractive=false;exitPF();}});
+$("#pfBtn").addEventListener("click",enterPF);
+$("#pfBack").addEventListener("click",exitPF);
+$("#pfPrint").addEventListener("click",()=>window.print());
+renderAll();
+})();
+</script>
+</body>
+</html>
