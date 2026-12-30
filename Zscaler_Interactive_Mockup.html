@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zscaler Interactive Learning Mockup - L2/L3 Network Engineer</title>
+<style>
+:root{--navy:#0B2545;--blue:#1565C0;--cyan:#00A3E0;--green:#2E7D32;--orange:#EF6C00;--red:#C62828;--bg:#F3F6F9;--card:#fff;--text:#1d2b36;--muted:#5f7380;--line:#dbe3e8;--side:#1f2a33}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1720;--card:#17222d;--text:#e6edf2;--muted:#9fb1bd;--line:#2a3a47;--side:#0b1219}}
+*{box-sizing:border-box}body{margin:0;font-family:Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text)}
+header{background:var(--navy);color:#fff;padding:12px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header .logo{width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,var(--cyan),var(--blue));display:grid;place-items:center;font-weight:800}
+header h1{font-size:17px;margin:0}header small{opacity:.75;display:block;font-size:12px}
+.banner{background:#FFF3E0;color:#6d3a00;padding:7px 18px;font-size:12.5px;border-bottom:1px solid #f3c68f}
+.wrap{display:flex;min-height:calc(100vh - 92px)}
+nav{background:var(--side);width:220px;flex-shrink:0;padding:10px 0}
+nav button{all:unset;display:block;width:100%;box-sizing:border-box;padding:11px 18px;color:#cfd8dc;cursor:pointer;font-size:14px;border-left:4px solid transparent}
+nav button:hover,nav button:focus-visible{background:#2b3a46;color:#fff;outline:none}
+nav button.active{background:#263745;color:#fff;border-left-color:var(--cyan);font-weight:600}
+main{flex:1;padding:20px;min-width:0}
+.view{display:none}.view.active{display:block}
+h2{margin:0 0 4px;color:var(--blue)}.sub{color:var(--muted);margin:0 0 16px;font-size:14px}
+.grid{display:grid;gap:14px}.g4{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.kpi .n{font-size:28px;font-weight:800;color:var(--navy)}@media (prefers-color-scheme:dark){.kpi .n{color:#8fd3ff}}
+.kpi .l{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left}th{background:rgba(21,101,192,.08);font-weight:600}
+.tw{overflow-x:auto}
+.pill{display:inline-block;padding:2px 9px;border-radius:12px;font-size:12px;font-weight:700;color:#fff}
+.ok{background:var(--green)}.bad{background:var(--red)}.warn{background:var(--orange)}.info{background:var(--blue)}.grey{background:#78909c}
+.btn{border:1px solid var(--blue);background:var(--blue);color:#fff;border-radius:6px;padding:8px 14px;cursor:pointer;font-size:13px;font-weight:600}
+.btn.o{background:transparent;color:var(--blue)}.btn:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+select,input[type=text]{padding:8px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:13px;max-width:100%}
+label{font-size:13px;font-weight:600;display:block;margin-bottom:4px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-bottom:12px}
+.tip{background:rgba(0,163,224,.1);border-left:4px solid var(--cyan);padding:10px 12px;border-radius:6px;font-size:13.5px;margin-top:12px}
+.zcc{max-width:560px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.zcc .top{background:var(--navy);color:#fff;padding:10px 14px;font-weight:700;display:flex;justify-content:space-between}
+.zcc .body{display:flex}.zcc .tabs{width:130px;border-right:1px solid var(--line)}
+.zcc .tabs button{all:unset;display:block;padding:14px 10px;font-size:13px;cursor:pointer;border-bottom:1px solid var(--line);width:100%;box-sizing:border-box;text-align:center}
+.zcc .tabs button.active{background:rgba(21,101,192,.12);font-weight:700}
+.zcc .pane{flex:1;padding:14px;min-width:0}
+.status{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px;margin:6px 0 12px}
+.dot{width:18px;height:18px;border-radius:50%}
+.kv{display:grid;grid-template-columns:120px 1fr;gap:6px 10px;font-size:13px}.kv div:nth-child(odd){color:var(--muted)}
+.console{background:#10181f;color:#b2ebf2;font-family:Consolas,monospace;font-size:12.5px;padding:10px;border-radius:8px;min-height:80px;white-space:pre-wrap;margin-top:10px;max-height:220px;overflow:auto}
+svg text{font-family:Segoe UI,Arial,sans-serif}
+.node rect{transition:all .3s}.node.hl rect{stroke:#FFD600;stroke-width:4}
+.step{padding:8px 10px;border-radius:6px;margin:6px 0;font-size:13.5px;border:1px solid var(--line)}
+.step.cur{background:rgba(255,214,0,.18);border-color:#d4b000}
+.blockpage{border:2px solid var(--red);border-radius:10px;padding:14px;margin-top:12px;background:rgba(198,40,40,.06)}
+.cautionpage{border:2px solid var(--orange);border-radius:10px;padding:14px;margin-top:12px;background:rgba(239,108,0,.07)}
+.allowpage{border:2px solid var(--green);border-radius:10px;padding:14px;margin-top:12px;background:rgba(46,125,50,.07)}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:10px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;font-size:13.5px}
+.opt:hover{border-color:var(--blue)}.opt.right{border-color:var(--green);background:rgba(46,125,50,.12)}.opt.wrong{border-color:var(--red);background:rgba(198,40,40,.1)}
+.fb{font-size:13.5px;margin-top:8px;padding:8px;border-radius:6px}
+.toggle{display:flex;align-items:center;gap:8px;font-size:13px}
+@media (max-width:760px){.wrap{flex-direction:column}nav{width:100%;display:flex;overflow-x:auto;padding:0}nav button{white-space:nowrap;border-left:none;border-bottom:3px solid transparent;width:auto}nav button.active{border-bottom-color:var(--cyan)}main{padding:12px}.zcc .tabs{width:96px}.kv{grid-template-columns:100px 1fr}}
+@media print{nav,header .btn{display:none}.view{display:block!important;page-break-after:always}}
+</style>
+</head>
+<body>
+<header><div class="logo">Z</div><div><h1>Zero Trust Learning Lab - Zscaler-style Console Mockup</h1><small>Acme Tech (sample company) | L2-L3 Network Engineer practice environment</small></div></header>
+<div class="banner">Educational mockup only - layouts and terms mirror Zscaler concepts (ZIA, ZPA, Client Connector), but this is not the official product UI and uses sample data.</div>
+<div class="wrap">
+<nav id="nav">
+<button class="active" data-v="dash" type="button">Dashboard</button>
+<button data-v="zcc" type="button">Client Connector</button>
+<button data-v="flow" type="button">Traffic Flow</button>
+<button data-v="policy" type="button">ZIA Policy Simulator</button>
+<button data-v="logs" type="button">Web Insights Logs</button>
+<button data-v="zpa" type="button">ZPA Admin</button>
+<button data-v="lab" type="button">Troubleshooting Lab</button>
+</nav>
+<main>
+
+<!-- DASHBOARD -->
+<section class="view active" id="v-dash">
+<h2>Morning health check</h2><p class="sub">This is what an L2 engineer reviews at 09:30. Click "Simulate new day" to see different situations.</p>
+<div class="row"><button class="btn" id="newday" type="button">Simulate new day</button></div>
+<div class="grid g4" id="kpis"></div>
+<div class="grid g2" style="margin-top:14px">
+<div class="card"><h3 style="margin-top:0">ZIA site tunnels (GRE / IPsec)</h3><div class="tw"><table id="tunT"></table></div></div>
+<div class="card"><h3 style="margin-top:0">ZPA App Connectors</h3><div class="tw"><table id="acT"></table></div></div>
+</div>
+<div class="tip" id="dashTip" aria-live="polite"></div>
+</section>
+
+<!-- ZCC -->
+<section class="view" id="v-zcc">
+<h2>Client Connector (endpoint agent)</h2><p class="sub">Change the situation on the right, then read the agent like an L2 engineer would.</p>
+<div class="grid g2">
+<div class="zcc"><div class="top"><span>Client Connector (mockup)</span><span>_ &#10005;</span></div>
+<div class="body"><div class="tabs" id="zccTabs">
+<button class="active" data-t="zia" type="button">Internet Security</button><button data-t="zpa" type="button">Private Access</button><button data-t="zdx" type="button">Digital Experience</button><button data-t="ts" type="button">Troubleshoot</button></div>
+<div class="pane" id="zccPane"></div></div></div>
+<div class="card"><h3 style="margin-top:0">Simulate the situation</h3>
+<label for="zState">ZIA state</label><select id="zState"><option value="on">Connected</option><option value="captive">Captive Portal Error (hotel/airport Wi-Fi)</option><option value="conn">Connection Error</option><option value="off">Turned off by user</option></select>
+<label for="zNet" style="margin-top:10px">Network</label><select id="zNet"><option value="off">Home / Off-Trusted Network</option><option value="trusted">Office / Trusted Network</option></select>
+<label for="zTun" style="margin-top:10px">Tunnel version</label><select id="zTun"><option value="2">Z-Tunnel 2.0</option><option value="1">Z-Tunnel 1.0</option></select>
+<label for="zPosture" style="margin-top:10px">Device posture</label><select id="zPosture"><option value="ok">Compliant (firewall + AV on)</option><option value="bad">Firewall turned off</option></select>
+<div class="tip" id="zccTip" aria-live="polite"></div></div>
+</div>
+</section>
+
+<!-- FLOW -->
+<section class="view" id="v-flow">
+<h2>Follow a packet</h2><p class="sub">Pick what the user opens, then step through the path. The highlighted box shows where the request is right now.</p>
+<div class="row"><div><label for="fDest">User opens...</label><select id="fDest">
+<option value="saas">outlook.office.com (SaaS)</option><option value="web">news-site.example (normal website)</option><option value="block">casino-site.example (gambling)</option><option value="zpa">sap.acme.local (private app via ZPA)</option><option value="bypass">legacy-bank-portal.com (PAC bypass)</option></select></div>
+<button class="btn" id="fStart" type="button">Start</button><button class="btn o" id="fNext" type="button" disabled>Next step</button></div>
+<div class="card tw"><svg id="fsvg" viewBox="0 0 900 330" width="100%" role="img" aria-label="Traffic flow diagram"></svg></div>
+<div id="fSteps" aria-live="polite"></div>
+</section>
+
+<!-- POLICY -->
+<section class="view" id="v-policy">
+<h2>ZIA URL Filtering policy simulator</h2><p class="sub">Rules are evaluated top-down; the <b>first match wins</b>. Test a request and see which rule fires - exactly how you investigate a "website blocked" ticket.</p>
+<div class="card"><div class="tw"><table id="ruleT"></table></div>
+<div class="row" style="margin-top:10px"><button class="btn o" id="addEx" type="button">Apply CR: add Finance-Vendors exception (rule 1)</button><button class="btn o" id="resetR" type="button">Reset rules</button></div></div>
+<div class="card" style="margin-top:14px"><div class="row">
+<div><label for="pUser">User / group</label><select id="pUser"><option value="Finance">ravi.k (Finance)</option><option value="Engineering">anita.s (Engineering)</option><option value="HR">meena.r (HR)</option><option value="Contractors">guest.dev (Contractors)</option></select></div>
+<div><label for="pUrl">URL</label><input type="text" id="pUrl" value="vendor-portal.example.com" list="urlList" size="30"><datalist id="urlList"><option value="vendor-portal.example.com"><option value="facebook.com"><option value="drive.personal-cloud.com"><option value="github.com"><option value="casino-site.example"><option value="teams.microsoft.com"><option value="malware-test.example"><option value="netbanking.mybank.example"></datalist></div>
+<button class="btn" id="pTest" type="button">Test request</button></div>
+<div id="pOut" aria-live="polite"></div></div>
+</section>
+
+<!-- LOGS -->
+<section class="view" id="v-logs">
+<h2>Analytics &gt; Web Insights &gt; Logs</h2><p class="sub">Filter like you would during a live ticket. Click a row to see the full transaction detail.</p>
+<div class="row"><div><label for="lUser">User</label><select id="lUser"><option value="">All users</option></select></div>
+<div><label for="lAct">Action</label><select id="lAct"><option value="">All</option><option>Allowed</option><option>Blocked</option><option>Caution</option></select></div>
+<div><label for="lQ">URL contains</label><input type="text" id="lQ" placeholder="e.g. drive"></div></div>
+<div class="card tw"><table id="logT"></table></div>
+<div class="card" id="logD" style="margin-top:12px" aria-live="polite"><i>Select a log row.</i></div>
+</section>
+
+<!-- ZPA -->
+<section class="view" id="v-zpa">
+<h2>ZPA Admin: segments, policy and connectors</h2><p class="sub">Break things on purpose and test access - this is how you learn what each object does.</p>
+<div class="grid g2">
+<div class="card"><h3 style="margin-top:0">Application Segments</h3><div class="tw"><table id="segT"></table></div></div>
+<div class="card"><h3 style="margin-top:0">App Connector group: Chennai-DC</h3><div id="acCtl"></div>
+<label class="toggle" style="margin-top:8px"><input type="checkbox" id="dnsOk" checked> Connector can resolve internal DNS</label>
+<label class="toggle"><input type="checkbox" id="polOk" checked> Access Policy: Finance group allowed to "Finance Apps"</label></div>
+</div>
+<div class="card" style="margin-top:14px"><div class="row">
+<div><label for="zUser">User</label><select id="zUser"><option value="Finance">priya.n (Finance)</option><option value="HR">meena.r (HR)</option></select></div>
+<div><label for="zApp">App</label><select id="zApp"></select></div>
+<button class="btn" id="zTest" type="button">Test access</button></div>
+<div id="zOut" aria-live="polite"></div></div>
+</section>
+
+<!-- LAB -->
+<section class="view" id="v-lab">
+<h2>Troubleshooting Lab</h2><p class="sub">Real ticket scenarios. Choose the best next action at each step - like an interview or a live shift.</p>
+<div class="row"><div><label for="labSel">Scenario</label><select id="labSel"></select></div><button class="btn" id="labStart" type="button">Start / restart</button><span id="score" style="font-weight:700"></span></div>
+<div class="card" id="labBox" aria-live="polite"><i>Select a scenario and press Start.</i></div>
+</section>
+</main></div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pill=(t,c)=>`<span class="pill ${c}">${esc(t)}</span>`;
+// NAV
+$$('#nav button').forEach(b=>b.addEventListener('click',()=>{$$('#nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');$$('.view').forEach(v=>v.classList.remove('active'));$('#v-'+b.dataset.v).classList.add('active');}));
+
+// DASHBOARD
+const days=[
+ {k:[['2.4 M','Transactions (24h)'],['1,182','Threats blocked'],['8 / 8','Site tunnels up'],['4 / 4','App Connectors healthy']],t:[['Chennai-HQ','GRE','Up','Up'],['Pune-Office','GRE','Up','Up'],['Bengaluru-Sales','IPsec','Up','Up'],['Hyderabad-Lab','IPsec','Up','Up']],a:[['AC-CHN-DC1-01','Healthy'],['AC-CHN-DC1-02','Healthy'],['AC-PUN-DC2-01','Healthy'],['AC-AZ-CIN-01','Healthy']],tip:'All green. Note it in the shift log and move to the ticket queue. A quiet dashboard is the goal of good L3 design.'},
+ {k:[['2.1 M','Transactions (24h)'],['1,305','Threats blocked'],['7 / 8','Site tunnels up'],['4 / 4','App Connectors healthy']],t:[['Chennai-HQ','GRE','Up','Up'],['Pune-Office','GRE','Down','Up'],['Bengaluru-Sales','IPsec','Up','Up'],['Hyderabad-Lab','IPsec','Up','Up']],a:[['AC-CHN-DC1-01','Healthy'],['AC-CHN-DC1-02','Healthy'],['AC-PUN-DC2-01','Healthy'],['AC-AZ-CIN-01','Healthy']],tip:'Pune primary GRE is down but secondary is up, so users are fine (redundancy works). L2 action: check ISP link and router tunnel interface, raise ISP ticket if needed, inform L3. Do not wait for users to complain.'},
+ {k:[['2.3 M','Transactions (24h)'],['990','Threats blocked'],['8 / 8','Site tunnels up'],['2 / 4','App Connectors healthy']],t:[['Chennai-HQ','GRE','Up','Up'],['Pune-Office','GRE','Up','Up'],['Bengaluru-Sales','IPsec','Up','Up'],['Hyderabad-Lab','IPsec','Up','Up']],a:[['AC-CHN-DC1-01','Healthy'],['AC-CHN-DC1-02','Healthy'],['AC-PUN-DC2-01','Disconnected'],['AC-PUN-DC2-02','Disconnected']],tip:'P1 risk: BOTH Pune connectors are down, so every private app behind the Pune connector group fails. Check the VMs, outbound 443, DNS, time sync and recent patching. Open a major incident if apps are business-critical.'}];
+let di=0;function renderDash(){const d=days[di];$('#kpis').innerHTML=d.k.map(x=>`<div class="card kpi"><div class="n">${x[0]}</div><div class="l">${x[1]}</div></div>`).join('');
+$('#tunT').innerHTML='<tr><th>Site</th><th>Type</th><th>Primary</th><th>Secondary</th></tr>'+d.t.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${pill(r[2],r[2]=='Up'?'ok':'bad')}</td><td>${pill(r[3],r[3]=='Up'?'ok':'bad')}</td></tr>`).join('');
+$('#acT').innerHTML='<tr><th>Connector</th><th>Status</th></tr>'+d.a.map(r=>`<tr><td>${r[0]}</td><td>${pill(r[1],r[1]=='Healthy'?'ok':'bad')}</td></tr>`).join('');$('#dashTip').innerHTML='<b>L2 interpretation:</b> '+d.tip;}
+$('#newday').addEventListener('click',()=>{di=(di+1)%days.length;renderDash();});renderDash();
+
+// ZCC
+let zTab='zia';const logs=[];
+function zccRender(){const st=$('#zState').value,net=$('#zNet').value,tun=$('#zTun').value,pos=$('#zPosture').value;let h='',tip='';
+ const map={on:['ON - Connected','#2E7D32'],captive:['Captive Portal Error','#EF6C00'],conn:['Connection Error','#C62828'],off:['OFF - Disabled','#78909c']};
+ if(zTab==='zia'){const s=map[st];h=`<b>Internet Security</b><div class="status"><span class="dot" style="background:${s[1]}"></span><span style="color:${s[1]}">${s[0]}</span></div><div class="kv">
+ <div>User</div><div>priya.n@acme.example</div><div>Network</div><div>${net==='trusted'?'Trusted Network (Acme-Office)':'Off-Trusted Network'}</div>
+ <div>Forwarding</div><div>${net==='trusted'?'Office GRE tunnel (ZCC may stay in passive/none mode per profile)':(tun==='2'?'Z-Tunnel 2.0':'Z-Tunnel 1.0')}</div>
+ <div>Service Edge</div><div>${st==='on'?'Chennai II':'-'}</div><div>Authentication</div><div>${st==='off'?'-':'Authenticated (SAML)'}</div></div>`;
+ tip={on:'Connected. If a site still fails, the problem is policy or the destination - go to Web Insights logs.',captive:'ZCC thinks it is behind a hotel/airport login page (its generate_204 check did not get HTTP 204). Ask the user to open a browser and accept the Wi-Fi terms. If login takes long, the captive portal timeout can be raised in ZCC settings.',conn:'ZCC cannot reach a Zscaler service location. Check if another VPN or local firewall is blocking gateway.<cloud>.net / pac.<cloud>.net, then Restart Service, then Repair App, then Export Logs.',off:'User turned it off. Traffic is unprotected. Many companies require a password/OTP to disable - check why the user did it (often a broken app = needs a proper bypass).'}[st];}
+ else if(zTab==='zpa'){const ok=st!=='off'&&pos==='ok';h=`<b>Private Access</b><div class="status"><span class="dot" style="background:${ok?'#2E7D32':'#C62828'}"></span><span>${st==='off'?'OFF':(pos==='ok'?'ON - Authenticated':'ON - Access restricted')}</span></div><div class="kv"><div>Broker</div><div>${ok?'ZPA Public Service Edge (nearest)':'-'}</div><div>Posture</div><div>${pos==='ok'?pill('Compliant','ok'):pill('Firewall check failed','bad')}</div><div>Apps</div><div>${ok?'sap.acme.local, intranet.acme.local, 10.1.0.0/16 RDP':'Blocked by posture-based policy'}</div></div>`;
+ tip=pos==='ok'?'ZPA is fine. For a failing private app, check segment, access policy and App Connector health (ZPA Admin tab).':'Posture failure: the access policy requires firewall ON. User can still browse (ZIA) but private apps are denied - a classic confusing ticket. Fix the endpoint (or update the posture profile if the company changed EDR/firewall vendor).';}
+ else if(zTab==='zdx'){h=`<b>Digital Experience</b><div class="kv" style="margin-top:10px"><div>Wi-Fi</div><div>${pill('Good','ok')} -48 dBm</div><div>ISP hop</div><div>${pill(net==='off'?'High latency 180 ms':'Good','' + (net==='off'?'warn':'ok'))}</div><div>Zscaler hop</div><div>${pill('Good 9 ms','ok')}</div><div>App (Teams)</div><div>${pill('Score 61/100','warn')}</div></div>`;tip='ZDX splits the path into segments. Here the home ISP is the slow hop, not Zscaler and not the app. Evidence like this ends "Zscaler is slow" debates quickly.';}
+ else{h=`<b>Troubleshoot</b><div class="row" style="margin-top:10px"><button class="btn o" type="button" data-a="restart">Restart Service</button><button class="btn o" type="button" data-a="repair">Repair App</button><button class="btn o" type="button" data-a="pcap">Start Packet Capture</button><button class="btn" type="button" data-a="export">Export Logs</button></div><div class="console" id="zcon">${logs.map(esc).join('\n')||'Ready.'}</div>`;tip='Order to remember: Restart Service -> Repair App -> Export Logs (+ packet capture while reproducing). In the ZSATunnel log search: Error, Fail, Down, Exception; for PAC issues search FindProxyForURL.';}
+ $('#zccPane').innerHTML=h;$('#zccTip').innerHTML='<b>L2 reading:</b> '+esc(tip);
+ $$('#zccPane [data-a]').forEach(b=>b.addEventListener('click',()=>{const t=new Date().toLocaleTimeString();const st=$('#zState').value;const m={restart:`[${t}] Restarting service... tunnel re-established: ${st==='on'?'OK':'FAILED ('+st+')'}`,repair:`[${t}] Repairing drivers and services... done. Reconnect state: ${st==='conn'?'still Connection Error -> check network path':'OK'}`,pcap:`[${t}] Packet capture started. Reproduce the issue, then stop. Saved with logs.`,export:`[${t}] Logs exported to ZCC_Logs.zip\n  grep "Error" ZSATunnel.log -> ${st==='captive'?'generate_204 returned 302 (captive portal)':st==='conn'?'Server Down Error: gateway unreachable':'0 relevant errors'}`};logs.push(m[b.dataset.a]);if(logs.length>12)logs.shift();zccRender();}));}
+$$('#zccTabs button').forEach(b=>b.addEventListener('click',()=>{$$('#zccTabs button').forEach(x=>x.classList.remove('active'));b.classList.add('active');zTab=b.dataset.t;zccRender();}));
+['#zState','#zNet','#zTun','#zPosture'].forEach(s=>$(s).addEventListener('change',zccRender));zccRender();
+
+// FLOW
+const N={user:[20,135,'Laptop + ZCC'],ce:[200,40,'ZIA Service Edge'],zpa:[200,230,'ZPA Service Edge'],net:[420,40,'Internet / SaaS'],bp:[420,135,'Block page'],ac:[420,230,'App Connector'],app:[640,230,'sap.acme.local'],dir:[200,135,'DIRECT bypass']};
+function drawFlow(hl){let s='';const L=(a,b,c)=>{const A=N[a],B=N[b];s+=`<line x1="${A[0]+140}" y1="${A[1]+30}" x2="${B[0]}" y2="${B[1]+30}" stroke="${c}" stroke-width="2.5" marker-end="url(#ar)"/>`};
+ s+='<defs><marker id="ar" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#546E7A"/></marker></defs>';
+ L('user','ce','#1565C0');L('user','zpa','#2E7D32');L('ce','net','#00A3E0');L('ce','bp','#C62828');s+=`<line x1="420" y1="260" x2="340" y2="260" stroke="#2E7D32" stroke-width="2.5" marker-end="url(#ar)"/>`;L('ac','app','#546E7A');
+ s+=`<line x1="160" y1="165" x2="200" y2="165" stroke="#78909c" stroke-dasharray="5 3" stroke-width="2.5" marker-end="url(#ar)"/>`;
+ s+=`<text x="400" y="315" font-size="12" fill="#2E7D32">App Connector dials OUT to the ZPA Service Edge - no inbound ports</text>`;
+ const col={user:'#1565C0',ce:'#0B2545',zpa:'#0B2545',net:'#00A3E0',bp:'#C62828',ac:'#2E7D32',app:'#546E7A',dir:'#78909c'};
+ for(const k in N){const n=N[k];s+=`<g class="node ${hl.includes(k)?'hl':''}"><rect x="${n[0]}" y="${n[1]}" width="140" height="60" rx="10" fill="${col[k]}"/><text x="${n[0]+70}" y="${n[1]+35}" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">${n[2]}</text></g>`;}
+ $('#fsvg').innerHTML=s;}
+const flows={saas:[['user','App requests outlook.office.com. ZCC checks: not a ZPA segment, not bypassed.'],['ce','Sent via Z-Tunnel to the nearest ZIA Service Edge. User identified, SSL inspected (or bypassed per policy for M365), URL/cloud app/firewall/malware checks pass.'],['net','Allowed - forwarded to Microsoft 365. Transaction logged in Web Insights.']],
+web:[['user','Browser requests news-site.example.'],['ce','ZIA: category "News and Media" -> allowed by policy. Malware scan clean.'],['net','Page delivered. Logged as Allowed.']],
+block:[['user','Browser requests casino-site.example.'],['ce','ZIA: URL category "Gambling" matches rule "Block_Gambling".'],['bp','User sees the Zscaler block page with category and reason. Logged as Blocked. Working as designed - not a network fault.']],
+zpa:[['user','User opens sap.acme.local. ZCC matches it to a ZPA Application Segment and returns a 100.64.x.x synthetic IP.'],['zpa','ZPA checks Access Policy (group + posture) and picks the best App Connector.'],['ac','App Connector (already connected OUTBOUND over TLS) resolves sap.acme.local with internal DNS.'],['app','Connector reaches 10.1.2.20 locally; the session runs inside an M-Tunnel. User never gets a route to the 10.x network.']],
+bypass:[['user','legacy-bank-portal.com matches a DIRECT rule in the App Profile PAC (approved exception).'],['dir','Traffic goes straight to the internet - NOT inspected, NOT logged by ZIA. This is why every bypass needs approval and review.']]};
+let fs=null,fi=0;function flowStep(){const f=flows[fs];const hl=f.slice(0,fi+1).map(x=>x[0]);drawFlow([f[fi][0]]);$('#fSteps').innerHTML=f.slice(0,fi+1).map((x,i)=>`<div class="step ${i===fi?'cur':''}"><b>Step ${i+1}:</b> ${esc(x[1])}</div>`).join('');$('#fNext').disabled=fi>=f.length-1;$('#fNext').textContent=fi>=f.length-1?'Done':'Next step';}
+$('#fStart').addEventListener('click',()=>{fs=$('#fDest').value;fi=0;flowStep();});$('#fNext').addEventListener('click',()=>{if(fs&&fi<flows[fs].length-1){fi++;flowStep();}});drawFlow([]);
+
+// POLICY
+const cat={'vendor-portal.example.com':'Miscellaneous','facebook.com':'Social Networking','drive.personal-cloud.com':'Personal Cloud Storage','github.com':'Professional Services','casino-site.example':'Gambling','teams.microsoft.com':'Collaboration','malware-test.example':'Malicious Content','netbanking.mybank.example':'Finance'};
+const baseRules=[{n:'Block_Malicious',g:'Any',c:['Malicious Content'],a:'Block'},{n:'Block_Gambling',g:'Any',c:['Gambling'],a:'Block'},{n:'Block_Personal_Storage',g:'Any',c:['Personal Cloud Storage'],a:'Block'},{n:'Contractors_Restrict',g:'Contractors',c:['Professional Services','Social Networking'],a:'Block'},{n:'Caution_Social',g:'Any',c:['Social Networking'],a:'Caution'},{n:'Block_Uncategorized_Misc',g:'Any',c:['Miscellaneous'],a:'Block'},{n:'Default_Allow',g:'Any',c:['Any'],a:'Allow'}];
+let rules=JSON.parse(JSON.stringify(baseRules));
+function renderRules(){$('#ruleT').innerHTML='<tr><th>Order</th><th>Rule name</th><th>Users</th><th>URL categories</th><th>Action</th></tr>'+rules.map((r,i)=>`<tr id="r${i}"><td>${i+1}</td><td>${esc(r.n)}</td><td>${esc(r.g)}</td><td>${esc(r.c.join(', '))}${r.u?' + '+esc(r.u):''}</td><td>${pill(r.a,r.a==='Block'?'bad':r.a==='Caution'?'warn':'ok')}</td></tr>`).join('');}
+$('#addEx').addEventListener('click',()=>{if(!rules.some(r=>r.n==='Allow_Finance_Vendors')){rules.unshift({n:'Allow_Finance_Vendors',g:'Finance',c:['Custom: Finance-Vendors'],u:'vendor-portal.example.com',a:'Allow'});renderRules();$('#pOut').innerHTML='<div class="tip">CR applied (remember: in the real ZIA console you must also click <b>Activate</b>). Retest the request.</div>';}});
+$('#resetR').addEventListener('click',()=>{rules=JSON.parse(JSON.stringify(baseRules));renderRules();$('#pOut').innerHTML='';});
+$('#pTest').addEventListener('click',()=>{const u=$('#pUrl').value.trim().toLowerCase().replace(/^https?:\/\//,'').split('/')[0];const g=$('#pUser').value;
+ if(!u||!/^[a-z0-9.-]+\.[a-z]{2,}$/.test(u)){$('#pOut').innerHTML='<div class="fb" style="background:rgba(198,40,40,.1)">Enter a valid hostname, e.g. github.com</div>';return;}
+ const c=cat[u]||'Miscellaneous';let m=-1;rules.forEach((r,i)=>{if(m>-1)return;const gm=r.g==='Any'||r.g===g;const cm=r.c.includes('Any')||r.c.includes(c)||(r.u&&r.u===u);if(gm&&cm)m=i;});
+ $$('#ruleT tr').forEach(t=>t.style.background='');const row=$('#r'+m);if(row)row.style.background='rgba(255,214,0,.25)';const r=rules[m];
+ const ssl=c==='Finance'?'<b>SSL inspection:</b> Not inspected (Finance/banking category excluded for privacy).':'<b>SSL inspection:</b> Inspected.';
+ const cls=r.a==='Block'?'blockpage':r.a==='Caution'?'cautionpage':'allowpage';
+ const body=r.a==='Block'?`<h3 style="margin:0;color:#C62828">Website blocked</h3><p>Access to <b>${esc(u)}</b> is not allowed by your organization's internet policy.<br>Category: ${esc(c)} | Rule: ${esc(r.n)}</p>`:r.a==='Caution'?`<h3 style="margin:0;color:#EF6C00">Caution</h3><p>${esc(u)} (${esc(c)}) is permitted but monitored. <button class="btn o" type="button">Continue</button></p>`:`<h3 style="margin:0;color:#2E7D32">Allowed</h3><p>${esc(u)} loads normally. Category: ${esc(c)}.</p>`;
+ const l2=r.a==='Block'&&r.n==='Block_Uncategorized_Misc'?'This is a legitimate vendor site falling into a broad block. Fix: custom URL category + allow rule for the right group (try the CR button above), or request re-categorisation.':r.a==='Block'?'Policy is working as intended. Explain to the user; only raise an exception with business + security approval.':'No action needed.';
+ $('#pOut').innerHTML=`<p><b>Category lookup:</b> ${esc(c)} &nbsp; | &nbsp; <b>Matched rule #${m+1}:</b> ${esc(r.n)} &nbsp; | &nbsp; ${ssl}</p><div class="${cls}">${body}</div><div class="tip"><b>L2 action:</b> ${l2}</div>`;});
+renderRules();
+
+// LOGS
+const users=['ravi.k','anita.s','meena.r','guest.dev','priya.n'];const urls=[['teams.microsoft.com','Collaboration','Allowed','Default_Allow'],['drive.personal-cloud.com','Personal Cloud Storage','Blocked','Block_Personal_Storage'],['github.com','Professional Services','Allowed','Default_Allow'],['facebook.com','Social Networking','Caution','Caution_Social'],['casino-site.example','Gambling','Blocked','Block_Gambling'],['malware-test.example','Malicious Content','Blocked','Block_Malicious'],['vendor-portal.example.com','Miscellaneous','Blocked','Block_Uncategorized_Misc'],['outlook.office.com','Collaboration','Allowed','Default_Allow']];
+const L=[];let seed=7;const rnd=n=>{seed=(seed*9301+49297)%233280;return Math.floor(seed/233280*n);};
+for(let i=0;i<40;i++){const u=urls[rnd(urls.length)];const h=10,mi=59-Math.floor(i*1.4);L.push({t:`${h}:${String(Math.max(mi,0)).padStart(2,'0')}:${String(rnd(60)).padStart(2,'0')}`,u:users[rnd(users.length)],url:u[0],c:u[1],a:u[2],r:u[3],loc:rnd(2)?'Chennai-HQ (GRE)':'Road warrior (ZCC Z-Tunnel 2.0)',ssl:u[1]==='Collaboration'?'Inspected':'Inspected',ip:'192.168.'+rnd(5)+'.'+(10+rnd(200))});}
+users.forEach(u=>$('#lUser').insertAdjacentHTML('beforeend',`<option>${u}</option>`));
+function renderLogs(){const fu=$('#lUser').value,fa=$('#lAct').value,q=$('#lQ').value.trim().toLowerCase();const r=L.filter(x=>(!fu||x.u===fu)&&(!fa||x.a===fa)&&(!q||x.url.includes(q)));
+ $('#logT').innerHTML='<tr><th>Time</th><th>User</th><th>URL</th><th>Category</th><th>Action</th><th>Rule</th></tr>'+(r.length?r.map(x=>`<tr tabindex="0" data-i="${L.indexOf(x)}" style="cursor:pointer"><td>${x.t}</td><td>${x.u}</td><td>${esc(x.url)}</td><td>${x.c}</td><td>${pill(x.a,x.a==='Blocked'?'bad':x.a==='Caution'?'warn':'ok')}</td><td>${x.r}</td></tr>`).join(''):'<tr><td colspan="6"><i>No matching transactions. If the user says it failed but nothing is logged, traffic never reached Zscaler (bypass / ZCC off / other proxy).</i></td></tr>');
+ $$('#logT tr[data-i]').forEach(tr=>{const f=()=>{const x=L[+tr.dataset.i];$('#logD').innerHTML=`<h3 style="margin-top:0">Transaction detail</h3><div class="kv"><div>Time</div><div>${x.t} IST</div><div>User</div><div>${x.u}@acme.example</div><div>URL</div><div>${esc(x.url)}</div><div>Category</div><div>${x.c}</div><div>Action / Rule</div><div>${x.a} / ${x.r}</div><div>Location</div><div>${x.loc}</div><div>Client IP</div><div>${x.ip}</div><div>SSL</div><div>${x.ssl}</div></div><div class="tip"><b>What to put in the ticket:</b> user, time with timezone, URL, rule name and action. ${x.a==='Blocked'?'Blocked by policy - exception needs approval.':'Not blocked by ZIA - look elsewhere (app, server, DNS).'}</div>`;};tr.addEventListener('click',f);tr.addEventListener('keydown',e=>{if(e.key==='Enter')f();});});}
+['#lUser','#lAct'].forEach(s=>$(s).addEventListener('change',renderLogs));$('#lQ').addEventListener('input',renderLogs);renderLogs();
+
+// ZPA
+const segs=[{n:'SAP-ERP',d:'sap.acme.local',p:'TCP 443, 3200-3299',g:'Finance Apps'},{n:'Intranet',d:'intranet.acme.local',p:'TCP 443',g:'All Employees'},{n:'HR-Portal',d:'hr.acme.local',p:'TCP 443',g:'HR Apps'}];
+const ac=[{n:'AC-CHN-DC1-01',up:true},{n:'AC-CHN-DC1-02',up:true}];
+$('#segT').innerHTML='<tr><th>Segment</th><th>Domain</th><th>Ports</th><th>Segment group</th></tr>'+segs.map(s=>`<tr><td>${s.n}</td><td>${s.d}</td><td>${s.p}</td><td>${s.g}</td></tr>`).join('');
+segs.forEach(s=>$('#zApp').insertAdjacentHTML('beforeend',`<option value="${s.n}">${s.d}</option>`));$('#zApp').insertAdjacentHTML('beforeend','<option value="none">fileserver.acme.local (not defined)</option>');
+function renderAC(){$('#acCtl').innerHTML=ac.map((a,i)=>`<label class="toggle"><input type="checkbox" data-i="${i}" ${a.up?'checked':''}> ${a.n} ${pill(a.up?'Healthy':'Disconnected',a.up?'ok':'bad')}</label>`).join('');$$('#acCtl input').forEach(c=>c.addEventListener('change',()=>{ac[+c.dataset.i].up=c.checked;renderAC();}));}renderAC();
+$('#zTest').addEventListener('click',()=>{const u=$('#zUser').value,a=$('#zApp').value;const s=segs.find(x=>x.n===a);const steps=[];let ok=true,why='';
+ const chk=(t,p,f)=>{steps.push(`${p?'&#9989;':'&#10060;'} ${t}`);if(!p&&ok){ok=false;why=f;}};
+ chk('ZCC: Private Access ON and authenticated',true,'');
+ chk('Hostname matches an Application Segment',!!s,'No segment contains this hostname, so ZCC does not send it to ZPA. Fix: L3 adds it to a segment (via CR).');
+ if(ok){const allowed=s.g==='All Employees'||(s.g==='Finance Apps'&&u==='Finance'&&$('#polOk').checked)||(s.g==='HR Apps'&&u==='HR');chk(`Access Policy allows ${u} group to "${s.g}"`,allowed,'Access Policy denies this user. Check AD/IdP group membership (recent team change?) or the policy rule.');}
+ if(ok)chk('At least one App Connector in the server group is healthy',ac.some(x=>x.up),'All connectors in the group are down - every app behind them fails. Check VMs, outbound 443, DNS, time, recent patching.');
+ if(ok)chk('App Connector resolves the app via internal DNS',$('#dnsOk').checked,'Connector cannot resolve the FQDN. Fix DNS on the connector VMs.');
+ if(ok)chk('Connector reaches app server on the app port',true,'');
+ $('#zOut').innerHTML=`<div class="${ok?'allowpage':'blockpage'}">${steps.map(x=>`<div>${x}</div>`).join('')}<p style="margin-bottom:0"><b>${ok?'Access granted - M-Tunnel established.':'Access failed.'}</b> ${esc(why)}</p></div>`;});
+
+// LAB
+const S=[{t:'"Website blocked" - Finance user',q:[
+ {p:'Ravi (Finance) says vendor-portal.example.com shows a Zscaler page. What do you do FIRST?',o:['Restart his laptop','Check Web Insights logs for his user and time','Add the site to the PAC bypass','Escalate to Zscaler support'],c:1,e:'Logs tell you the rule and category in seconds. Bypassing without evidence removes inspection.'},
+ {p:'Log shows: Category Miscellaneous, Rule Block_Uncategorized_Misc. Best fix?',o:['Disable the block rule for everyone','Custom URL category + allow rule for Finance, via CR','Tell the user to use mobile data','Turn off SSL inspection'],c:1,e:'Narrowest fix with approval. In the real console remember to Activate the change.'}]},
+{t:'Single app certificate error',q:[
+ {p:'A trading desktop app shows "certificate not trusted"; browsers work fine. Most likely cause?',o:['DNS failure','Certificate pinning broken by SSL inspection','GRE tunnel down','ZPA policy'],c:1,e:'Browser OK + one app fails on cert = pinning. Zscaler substitutes its certificate and the app refuses it.'},
+ {p:'Best fix?',o:['Full DIRECT bypass for all traffic','SSL inspection bypass for that app\'s domains (pilot first)','Uninstall ZCC','Disable URL filtering'],c:1,e:'SSL bypass keeps URL filtering and firewall; only decryption is skipped.'}]},
+{t:'ZPA app timing out',q:[
+ {p:'sap.acme.local times out from home; Teams and Outlook work. Where do you focus?',o:['ZIA URL policy','ZPA path: segment, policy, App Connector','Home Wi-Fi router','Browser cache'],c:1,e:'Internet works so ZIA is fine. Private app = ZPA.'},
+ {p:'All connectors in the Pune group show Disconnected after last night\'s patching. Next check on the VMs?',o:['Inbound port 443 from internet','Outbound 443 to the Zscaler cloud, DNS and time sync','Add a static route on the user laptop','Reinstall ZCC on user laptop'],c:1,e:'Connectors dial OUT. No inbound ports are needed - opening them would be a mistake.'}]},
+{t:'Airport Wi-Fi',q:[
+ {p:'ZCC shows "Captive Portal Error" at the airport. First step?',o:['Ask the user to open a browser and accept the Wi-Fi terms','Reinstall Windows','Disable ZCC permanently','Change the PAC file for everyone'],c:0,e:'ZCC detected a captive portal (its generate_204 check failed). Once terms are accepted it connects.'},
+ {p:'Still failing after login. Right order?',o:['Export Logs -> Repair -> Restart','Restart Service -> Repair App -> Export Logs + escalate','Escalate immediately with no data','Ask user to wait a day'],c:1,e:'Cheapest fixes first, then collect evidence for L3.'}]}];
+S.forEach((s,i)=>$('#labSel').insertAdjacentHTML('beforeend',`<option value="${i}">${i+1}. ${esc(s.t)}</option>`));
+let li=0,qi=0,sc=0;function renderLab(){const s=S[li];if(qi>=s.q.length){$('#labBox').innerHTML=`<h3 style="margin-top:0">Scenario complete</h3><p>You scored <b>${sc} / ${s.q.length}</b>. Try another scenario or restart.</p>`;$('#score').textContent=`Score: ${sc}/${s.q.length}`;return;}
+ const q=s.q[qi];$('#labBox').innerHTML=`<p style="color:var(--muted);margin-top:0">Step ${qi+1} of ${s.q.length}</p><p><b>${esc(q.p)}</b></p>`+q.o.map((o,i)=>`<button type="button" class="opt" data-i="${i}">${esc(o)}</button>`).join('')+'<div id="lfb"></div>';
+ $('#score').textContent=`Score: ${sc}/${s.q.length}`;
+ $$('#labBox .opt').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i;$$('#labBox .opt').forEach(x=>x.disabled=true);const good=i===q.c;if(good)sc++;b.classList.add(good?'right':'wrong');$$('#labBox .opt')[q.c].classList.add('right');
+  $('#lfb').innerHTML=`<div class="fb" style="background:${good?'rgba(46,125,50,.12)':'rgba(198,40,40,.1)'}"><b>${good?'Correct.':'Not quite.'}</b> ${esc(q.e)}</div><button class="btn" type="button" id="lnext" style="margin-top:8px">Next</button>`;$('#score').textContent=`Score: ${sc}/${s.q.length}`;
+  $('#lnext').addEventListener('click',()=>{qi++;renderLab();});}));}
+$('#labStart').addEventListener('click',()=>{li=+$('#labSel').value;qi=0;sc=0;renderLab();});
+})();
+</script>
+</body>
+</html>
